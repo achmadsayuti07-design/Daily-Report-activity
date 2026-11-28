@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Mach Timur Monitor" />
   <link id="dynamic-manifest" rel="manifest" />
   <link id="apple-touch-icon" rel="apple-touch-icon" />
-  <title>Daily Activity MTN EAST</title>
+  <title>Daily Activity MTN East</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & JetBrains Mono -->
