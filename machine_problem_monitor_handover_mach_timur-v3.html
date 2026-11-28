@@ -412,7 +412,7 @@
         </div>
         <button id="btn-open-activity-section" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition">
           <i class="fa-solid fa-plus"></i>
-          <span>Tambah Activity</span>
+          <span>+ Activity</span>
         </button>
       </div>
 
@@ -1692,7 +1692,7 @@ function getOrCreateSheet() {
         if (icon512) icons.push({ src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' });
 
         const manifestObj = {
-          name: 'Machine Problem Monitor & Handover Mach Timur',
+          name: 'Daily Activity MTN EAST',
           short_name: 'Mach Timur Monitor',
           start_url: '.',
           scope: '.',
@@ -2483,7 +2483,7 @@ function getOrCreateSheet() {
         const activeCount = baseIssues.filter(i => !isIssueClosed(i.status)).length;
         const closedCount = baseIssues.filter(i => isIssueClosed(i.status)).length;
 
-        let text = `*MACHINE PROBLEM MONITOR & HANDOVER MACH TIMUR*\n`;
+        let text = `*Daily Activity MTN EAST*\n`;
         text += `Area: Machining Timur\n`;
         text += `Tanggal: ${reportDateLabel}\n`;
         text += `Waktu Laporan: ${periodRange}\n`;
@@ -2522,7 +2522,7 @@ function getOrCreateSheet() {
         }
 
         if (includeExtraActivities && baseActivities && baseActivities.length > 0) {
-          text += `*ACTIVITY TAMBAHAN (PM / REPAIR SPAREPART)*\n`;
+          text += `*ACTIVITY TAMBAHAN*\n`;
           text += `------------------------------------\n`;
           baseActivities.forEach((act, idx) => {
             const timeRangeAct = formatTimeRange(act.startTime, act.endTime, act.createdAt);
