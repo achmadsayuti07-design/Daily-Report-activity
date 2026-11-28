@@ -33,13 +33,11 @@
       padding-bottom: 32px;
     }
 
-    /* Topbar & Logo Menu */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(30, 41, 59, 0.96);
-      backdrop-filter: blur(8px);
+      background: #1e293b;
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
     }
@@ -71,7 +69,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
     }
 
     .logo-box svg {
@@ -113,12 +110,6 @@
       font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .nav-btn:hover {
-      border-color: var(--accent);
-      color: #ffffff;
     }
 
     .nav-btn.active {
@@ -127,7 +118,6 @@
       color: #ffffff;
     }
 
-    /* Main Container */
     .container {
       max-width: 980px;
       margin: 20px auto 0;
@@ -201,11 +191,6 @@
       font-size: 0.9rem;
     }
 
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
     textarea {
       min-height: 82px;
       resize: vertical;
@@ -227,10 +212,6 @@
       cursor: pointer;
       color: #ffffff;
       background: var(--primary);
-    }
-
-    .btn:hover {
-      background: var(--primary-hover);
     }
 
     .btn-success {
@@ -293,6 +274,13 @@
       margin-bottom: 12px;
     }
 
+    .status-note {
+      font-size: 0.78rem;
+      color: #38bdf8;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
     .hidden {
       display: none;
     }
@@ -308,12 +296,10 @@
   </style>
 </head>
 <body>
-  <!-- Header dengan Logo & Navigasi Menu -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand" id="logoHome" title="Kembali ke Monitor">
         <div class="logo-box" aria-hidden="true">
-          <!-- Ganti <svg> di bawah dengan <img src="logo.png" alt="Logo"> jika memakai file gambar -->
           <svg viewBox="0 0 24 24">
             <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.07.63-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.26.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z"/>
           </svg>
@@ -325,15 +311,14 @@
       </div>
 
       <nav class="nav-group" aria-label="Menu Aplikasi">
-        <button class="nav-btn active" data-view="monitor">Monitor</button>
-        <button class="nav-btn" data-view="pm">PM Activity</button>
-        <button class="nav-btn" data-view="handover">Handover WA</button>
+        <button type="button" class="nav-btn active" data-view="monitor">Monitor</button>
+        <button type="button" class="nav-btn" data-view="pm">PM Activity</button>
+        <button type="button" class="nav-btn" data-view="handover">Handover WA</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Tab 1: Monitor Problem -->
     <section id="view-monitor" class="card">
       <div class="card-header">
         <h2 class="card-title">Input Problem Mesin</h2>
@@ -378,6 +363,7 @@
           <button type="button" class="btn btn-outline" id="btnIsiWaktuSekarang">Isi Waktu Sekarang</button>
           <button type="button" class="btn btn-danger" id="btnHapusSemua">Hapus Semua</button>
         </div>
+        <div id="statusNote" class="status-note"></div>
       </form>
 
       <hr style="border: 0; border-top: 1px solid var(--border); margin: 18px 0;" />
@@ -388,7 +374,6 @@
       <div id="logList" class="log-list"></div>
     </section>
 
-    <!-- Tab 2: PM Activity -->
     <section id="view-pm" class="card hidden">
       <div class="card-header">
         <h2 class="card-title">Preventive Maintenance (PM)</h2>
@@ -428,7 +413,6 @@
       <div id="pmList" class="log-list" style="margin-top: 16px;"></div>
     </section>
 
-    <!-- Tab 3: Handover WA -->
     <section id="view-handover" class="card hidden">
       <div class="card-header">
         <h2 class="card-title">Format Laporan Handover WhatsApp</h2>
@@ -441,6 +425,7 @@
         <button type="button" class="btn btn-success" id="btnCopyWA">Salin Teks WA</button>
         <button type="button" class="btn btn-outline" id="btnRefreshWA">Perbarui Preview</button>
       </div>
+      <div id="waStatus" class="status-note"></div>
     </section>
   </main>
 
@@ -450,10 +435,35 @@
 
   <script>
     const STORAGE_KEY = "mach_timur_monitor_v1";
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-      problems: [],
-      pms: []
-    };
+    let memoryState = { problems: [], pms: [] };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            problems: Array.isArray(parsed.problems) ? parsed.problems : [],
+            pms: Array.isArray(parsed.pms) ? parsed.pms : []
+          };
+        }
+      } catch (err) {
+        // Fallback ke memori sesi jika localStorage diblokir
+      }
+      return memoryState;
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      memoryState = state;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        // Tetap berjalan menggunakan memori sesi
+      }
+      renderAll();
+    }
 
     const navButtons = document.querySelectorAll(".nav-btn");
     const views = {
@@ -461,11 +471,6 @@
       pm: document.getElementById("view-pm"),
       handover: document.getElementById("view-handover")
     };
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderAll();
-    }
 
     function switchView(viewName) {
       navButtons.forEach((btn) => {
@@ -490,32 +495,34 @@
 
     document.getElementById("btnIsiWaktuSekarang").addEventListener("click", () => {
       const nowStr = toLocalInputValue();
-      if (!document.getElementById("startTime").value) {
-        document.getElementById("startTime").value = nowStr;
+      const startEl = document.getElementById("startTime");
+      const endEl = document.getElementById("endTime");
+      if (!startEl.value) {
+        startEl.value = nowStr;
       } else {
-        document.getElementById("endTime").value = nowStr;
+        endEl.value = nowStr;
       }
     });
 
     document.getElementById("problemForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const item = {
+      state.problems.unshift({
         id: Date.now(),
         line: document.getElementById("lineSelect").value,
         machine: document.getElementById("machineInput").value.trim(),
         start: document.getElementById("startTime").value,
         end: document.getElementById("endTime").value,
         desc: document.getElementById("problemDesc").value.trim()
-      };
-      state.problems.unshift(item);
+      });
       e.target.reset();
+      document.getElementById("statusNote").textContent = "Catatan problem tersimpan.";
       saveState();
     });
 
     document.getElementById("btnHapusSemua").addEventListener("click", () => {
-      if (!state.problems.length && !state.pms.length) return;
       state.problems = [];
       state.pms = [];
+      document.getElementById("statusNote").textContent = "Semua catatan telah dihapus.";
       saveState();
     });
 
@@ -609,17 +616,21 @@
 
     document.getElementById("btnCopyWA").addEventListener("click", async () => {
       const text = buildWAText();
+      const waStatus = document.getElementById("waStatus");
       try {
-        await navigator.clipboard.writeText(text);
-        alert("Laporan WA berhasil disalin!");
-      } catch {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-        alert("Laporan WA berhasil disalin!");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const temp = document.createElement("textarea");
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+        waStatus.textContent = "Laporan WA berhasil disalin ke clipboard.";
+      } catch (err) {
+        waStatus.textContent = "Salin otomatis diblokir; salin manual dari kotak preview di atas.";
       }
     });
 
