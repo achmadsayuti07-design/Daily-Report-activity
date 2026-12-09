@@ -1,0 +1,3509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MTN EAST">
+    <title>Daily Activity MTN EAST - PT Astra Daihatsu Motor Machining Timur</title>
+    <style>
+        /* =====================================================================
+           1. DESIGN SYSTEM TOKENS & RESET (100% SELF-CONTAINED / OFFLINE READY)
+           ===================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-muted: #f8fafc;
+            --bg-subtle: #e2e8f0;
+            --text-main: #0f172a;
+            --text-body: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --header-bg: #0f172a;
+            --header-border: #1e293b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --danger: #e11d48;
+            --danger-hover: #be123c;
+            --success: #059669;
+            --success-hover: #047857;
+            --warning: #d97706;
+            --warning-hover: #b45309;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.14), 0 4px 6px -4px rgba(15, 23, 42, 0.08);
+            --shadow-xl: 0 25px 50px -12px rgba(15, 23, 42, 0.3);
+        }
+        html.dark {
+            --bg-page: #020617;
+            --bg-surface: #0f172a;
+            --bg-muted: #1e293b;
+            --bg-subtle: #334155;
+            --text-main: #f8fafc;
+            --text-body: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-color: #1e293b;
+            --border-strong: #334155;
+            --header-bg: #090d16;
+            --header-border: #1e293b;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-body);
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+        button {
+            cursor: pointer;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease, border-color 0.15s ease;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        input[type="text"],
+        input[type="date"],
+        input[type="time"],
+        input[type="number"],
+        input[type="url"],
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 8px 11px;
+            font-size: 12px;
+            background-color: var(--bg-surface);
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+        }
+        textarea {
+            resize: vertical;
+        }
+
+        /* =====================================================================
+           2. LAYOUT & UTILITY CLASSES
+           ===================================================================== */
+        .app-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 14px 12px 92px;
+        }
+        @media (min-width: 640px) {
+            .app-container { padding: 18px 24px 92px; }
+        }
+        @media (min-width: 1024px) {
+            .app-container { padding: 20px 32px 48px; }
+        }
+        .stack-xs > * + * { margin-top: 4px; }
+        .stack-sm > * + * { margin-top: 8px; }
+        .stack-md > * + * { margin-top: 12px; }
+        .stack-lg > * + * { margin-top: 16px; }
+
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .justify-end { justify-content: flex-end; }
+        .gap-1 { gap: 4px; }
+        .gap-1-5 { gap: 6px; }
+        .gap-2 { gap: 8px; }
+        .gap-2-5 { gap: 10px; }
+        .gap-3 { gap: 12px; }
+
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .span-full { grid-column: 1 / -1; }
+
+        @media (min-width: 640px) {
+            .sm-row { flex-direction: row; }
+            .sm-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (min-width: 768px) {
+            .md-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md-hidden { display: none !important; }
+        }
+        @media (min-width: 1024px) {
+            .lg-row { flex-direction: row; }
+            .lg-items-center { align-items: center; }
+            .lg-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .lg-grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+            .lg-span-2 { grid-column: span 2 / span 2; }
+        }
+
+        .hidden { display: none !important; }
+        .w-auto { width: auto !important; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .whitespace-pre-line { white-space: pre-line; }
+        .whitespace-pre-wrap { white-space: pre-wrap; }
+        .font-mono-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        }
+
+        /* =====================================================================
+           3. HEADER & NAVIGATION
+           ===================================================================== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: var(--header-bg);
+            color: #ffffff;
+            border-bottom: 1px solid var(--header-border);
+            box-shadow: var(--shadow-lg);
+        }
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 10px 12px;
+        }
+        @media (min-width: 640px) { .header-inner { padding: 10px 24px; } }
+        @media (min-width: 1024px) { .header-inner { padding: 10px 32px; } }
+
+        .logo-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background-color: #ffffff;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .logo-svg-fallback {
+            display: none;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: center;
+        }
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 800;
+            background-color: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+        .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background-color: #10b981;
+            animation: pulseDot 1.6s infinite ease-in-out;
+        }
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.8); }
+        }
+        .hdr-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 7px 10px;
+            border-radius: 11px;
+            font-size: 11px;
+            font-weight: 700;
+            background-color: #1e293b;
+            color: #f1f5f9;
+            border: 1px solid #334155;
+            white-space: nowrap;
+        }
+        .hdr-btn:hover { background-color: #334155; }
+        .hdr-btn-danger {
+            background-color: var(--danger);
+            border-color: var(--danger);
+            color: #ffffff;
+            font-weight: 800;
+        }
+        .hdr-btn-danger:hover { background-color: var(--danger-hover); }
+        .hdr-btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            font-weight: 800;
+        }
+        .hdr-btn-primary:hover { background-color: var(--primary-hover); }
+        .hdr-btn-success {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: #ffffff;
+            font-weight: 800;
+        }
+        .hdr-btn-success:hover { background-color: var(--success-hover); }
+
+        /* =====================================================================
+           4. CARDS, BUTTONS, BADGES & TABS
+           ===================================================================== */
+        .card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+        .kpi-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-left-width: 4px;
+            border-radius: 15px;
+            padding: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        .kpi-label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+        .kpi-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-top: 3px;
+        }
+        .kpi-sub {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .btn-sm {
+            padding: 5px 9px;
+            font-size: 10px;
+            border-radius: 8px;
+        }
+        .btn-primary { background-color: var(--primary); color: #ffffff; font-weight: 800; }
+        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-danger { background-color: var(--danger); color: #ffffff; font-weight: 800; }
+        .btn-danger:hover { background-color: var(--danger-hover); }
+        .btn-success { background-color: var(--success); color: #ffffff; font-weight: 800; }
+        .btn-success:hover { background-color: var(--success-hover); }
+        .btn-warning { background-color: var(--warning); color: #ffffff; font-weight: 800; }
+        .btn-subtle { background-color: var(--bg-subtle); color: var(--text-body); }
+        .btn-subtle:hover { opacity: 0.9; }
+        .btn-outline-indigo {
+            background-color: var(--bg-surface);
+            color: #4338ca;
+            border: 1px solid #c7d2fe;
+            font-weight: 800;
+        }
+        html.dark .btn-outline-indigo {
+            color: #a5b4fc;
+            border-color: #3730a3;
+        }
+        .btn-soft-amber { background-color: #fef3c7; color: #92400e; font-weight: 800; }
+        .btn-soft-rose { background-color: #ffe4e6; color: #be123c; font-weight: 800; }
+        .btn-soft-emerald { background-color: #d1fae5; color: #065f46; font-weight: 800; }
+        .btn-soft-indigo { background-color: #e0e7ff; color: #3730a3; font-weight: 800; }
+
+        .status-tab {
+            padding: 6px 11px;
+            border-radius: 11px;
+            font-size: 11px;
+            font-weight: 700;
+            background-color: var(--bg-muted);
+            color: var(--text-body);
+            border: 1px solid var(--border-color);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .status-tab.active {
+            background-color: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            font-weight: 800;
+        }
+        html.dark .status-tab.active {
+            background-color: #4f46e5;
+            border-color: #4f46e5;
+        }
+        .tab-count {
+            padding: 1px 6px;
+            border-radius: 9999px;
+            font-size: 10px;
+            background-color: rgba(148, 163, 184, 0.22);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        .badge-closed { background-color: #d1fae5; color: #065f46; }
+        .badge-part { background-color: #fef3c7; color: #92400e; }
+        .badge-time { background-color: #e0f2fe; color: #0369a1; }
+        .badge-progress { background-color: #e0e7ff; color: #3730a3; }
+        .badge-diag { background-color: #f3e8ff; color: #6b21a8; }
+        .badge-reported { background-color: #ffe4e6; color: #be123c; }
+
+        .prio-critical { color: #e11d48; font-weight: 800; }
+        .prio-high { color: #d97706; font-weight: 800; }
+        .prio-medium { color: #0284c7; font-weight: 700; }
+        .prio-low { color: #64748b; font-weight: 700; }
+
+        .issue-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-top-width: 4px;
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+        .issue-card.p-critical { border-top-color: #e11d48; }
+        .issue-card.p-high { border-top-color: #f59e0b; }
+        .issue-card.p-medium { border-top-color: #0ea5e9; }
+        .issue-card.p-low { border-top-color: #94a3b8; }
+        .issue-card.is-closed { border-top-color: #10b981; }
+
+        .extra-card {
+            background-color: var(--bg-muted);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* =====================================================================
+           5. MOBILE BOTTOM BAR, MODALS & TOAST
+           ===================================================================== */
+        .mobile-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 35;
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            padding: 8px 10px;
+            box-shadow: var(--shadow-lg);
+        }
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            background-color: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal-panel {
+            width: 100%;
+            max-width: 580px;
+            background-color: var(--bg-surface);
+            color: var(--text-body);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+        .modal-panel.wide { max-width: 700px; }
+        .modal-header {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 13px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-header.indigo { background-color: #4338ca; }
+        .modal-header.emerald { background-color: #047857; }
+        .modal-header.amber { background-color: #b45309; }
+        .modal-body {
+            padding: 16px;
+            max-height: 82vh;
+            overflow-y: auto;
+        }
+        .field-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        .photo-upload-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .file-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            background-color: var(--bg-muted);
+            border: 1px dashed var(--border-strong);
+            color: var(--text-main);
+            cursor: pointer;
+        }
+        .file-btn:hover {
+            border-color: var(--primary);
+        }
+        .toast-box {
+            position: fixed;
+            bottom: 70px;
+            right: 16px;
+            z-index: 80;
+            background-color: #0f172a;
+            color: #ffffff;
+            border: 1px solid #334155;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: var(--shadow-xl);
+            display: none;
+            align-items: center;
+            gap: 8px;
+            max-width: 90vw;
+        }
+        @media (min-width: 768px) { .toast-box { bottom: 20px; } }
+        .toast-box.show { display: flex; }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         HEADER UTAMA
+         ===================================================================== -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="flex flex-col lg-row lg-items-center justify-between gap-2-5">
+                <!-- Logo & Judul -->
+                <div class="flex items-center gap-2-5">
+                    <div class="logo-badge">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdawZ9WtAJtDD2wSQScsPIajpRuJ8jbdiC7O8KgclQD1elokWhQrYkyvk&s=10"
+                             alt="Logo Daihatsu"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="logo-svg-fallback">
+                            <svg viewBox="0 0 64 44" width="32" height="22" aria-label="Daihatsu Logo">
+                                <path d="M8 6 H30 C46 6 56 13 56 22 C56 31 46 38 30 38 H8 Z M20 14 V30 H29 C38 30 43 26.5 43 22 C43 17.5 38 14 29 14 Z" fill="#dc2626"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 style="margin:0; font-size:16px; font-weight:800; letter-spacing:-0.02em; color:#ffffff;">Daily Activity MTN EAST</h1>
+                            <span class="live-pill"><span class="live-dot"></span> LIVE</span>
+                        </div>
+                        <p style="margin:2px 0 0; font-size:11px; color:#cbd5e1; font-weight:500;">
+                            PT ADM KEP &bull; Machining Timur &bull;
+                            <span id="liveDateText" style="color:#f8fafc; font-weight:700;">--</span>
+                            <span id="liveClockText" style="color:#fbbf24; font-weight:800;">--:--:--</span> &bull;
+                            <span id="shiftBadge" class="badge badge-progress" style="padding:1px 7px;">Shift 1 07:15-20:00</span> &bull;
+                            <button type="button" onclick="fetchKarawangWeather(true)" id="weatherBtn" style="color:#38bdf8; font-weight:700; text-decoration:underline dotted; padding:0;" title="Klik untuk refresh cuaca Karawang">Karawang --°C</button>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Header -->
+                <div class="flex flex-wrap items-center gap-1-5">
+                    <button type="button" onclick="toggleTheme()" class="hdr-btn" title="Ganti Tema Terang / Gelap">
+                        <span id="themeIcon">&#9790;</span>
+                    </button>
+                    <button type="button" onclick="exportToCSV()" class="hdr-btn">
+                        <span>&#8681; CSV</span>
+                    </button>
+                    <button type="button" onclick="openNewIssueModal()" class="hdr-btn hdr-btn-danger">
+                        <span>+ Problem Baru</span>
+                    </button>
+                    <button type="button" onclick="openNewActivityModal()" class="hdr-btn hdr-btn-primary">
+                        <span>+ Activity</span>
+                    </button>
+                    <button type="button" onclick="openShareReportModal()" class="hdr-btn hdr-btn-success">
+                        <span>&#9993; Share Shift</span>
+                    </button>
+                    <button type="button" onclick="openModal('modal-pwa')" class="hdr-btn">
+                        <span>&#128241; App HP</span>
+                    </button>
+                    <button type="button" onclick="openCloudSyncModal()" class="hdr-btn">
+                        <span id="cloudStatusDot" style="width:8px; height:8px; border-radius:9999px; background:#94a3b8; display:inline-block;"></span>
+                        <span id="cloudStatusLabel">Sync / Backup</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         KONTEN UTAMA
+         ===================================================================== -->
+    <main class="app-container stack-lg">
+
+        <!-- 2. HISTORY TANGGAL & AUTO-RESET SHIFT BAR -->
+        <section class="card" style="padding:12px;">
+            <div class="flex flex-col lg-row lg-items-center justify-between gap-2-5">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span style="font-size:12px; font-weight:800; color:var(--text-main);">&#128197; History Tanggal:</span>
+                    <input type="date" id="filter-date" onchange="onFilterDateChange(this.value)" style="width:auto; padding:6px 10px; font-weight:700;">
+                    <button type="button" id="btn-history-today" onclick="setHistoryMode('today')" class="btn btn-primary">Hari Ini (Aktif)</button>
+                    <button type="button" id="btn-history-all" onclick="setHistoryMode('all')" class="btn btn-subtle">Semua Riwayat</button>
+                    <button type="button" id="archived-indicator-pill" onclick="setHistoryMode('all')" class="btn btn-soft-amber hidden">
+                        <span>&#128230;</span>
+                        <span id="archived-indicator-text">0 Arsip Shift Lalu</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2-5">
+                    <label class="inline-flex items-center gap-1-5" style="font-size:11px; font-weight:600; color:var(--text-muted); cursor:pointer;">
+                        <input type="checkbox" id="chk-auto-reset" checked onchange="toggleAutoReset(this.checked)" style="width:14px; height:14px; margin:0;">
+                        <span>Auto-Reset Ganti Shift (07:15 &amp; 20:00)</span>
+                    </label>
+                    <button type="button" id="btn-reset-shift-step1" onclick="handleResetShiftClick()" class="btn btn-soft-amber">
+                        <span>&#8635; Tutup &amp; Reset Shift</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 6 KPI SUMMARY CARDS -->
+        <section class="grid grid-cols-2 sm-grid-3 lg-grid-6 gap-2-5">
+            <div class="kpi-card" style="border-left-color:#4f46e5;">
+                <div class="kpi-label">Issue Aktif</div>
+                <div id="kpi-active" class="kpi-value">0</div>
+                <div class="kpi-sub">Belum Close</div>
+            </div>
+            <div class="kpi-card" style="border-left-color:#e11d48;">
+                <div class="kpi-label">Critical / Stop</div>
+                <div id="kpi-critical" class="kpi-value" style="color:#e11d48;">0</div>
+                <div class="kpi-sub">Line / Mesin Stop</div>
+            </div>
+            <div class="kpi-card" style="border-left-color:#d97706;">
+                <div class="kpi-label">Waiting Part</div>
+                <div id="kpi-waiting-part" class="kpi-value" style="color:#d97706;">0</div>
+                <div class="kpi-sub">Tunggu Sparepart</div>
+            </div>
+            <div class="kpi-card" style="border-left-color:#0284c7;">
+                <div class="kpi-label">Waiting Time</div>
+                <div id="kpi-waiting-time" class="kpi-value" style="color:#0284c7;">0</div>
+                <div class="kpi-sub">Tunggu Waktu / Window</div>
+            </div>
+            <div class="kpi-card" style="border-left-color:#059669;">
+                <div class="kpi-label">Close / Selesai</div>
+                <div id="kpi-closed" class="kpi-value" style="color:#059669;">0</div>
+                <div class="kpi-sub">Terselesaikan</div>
+            </div>
+            <div class="kpi-card" style="border-left-color:#334155;">
+                <div class="kpi-label">Downtime Aktif</div>
+                <div id="kpi-downtime" class="kpi-value">0 mnt</div>
+                <div class="kpi-sub">Akumulasi Loss</div>
+            </div>
+        </section>
+
+        <!-- 4. FILTER & SEARCH BAR -->
+        <section class="card stack-md" style="padding:14px;">
+            <div id="status-tabs-bar" class="flex flex-wrap items-center gap-1-5">
+                <button type="button" data-status="ALL" onclick="setStatusFilter('ALL')" class="status-tab active">
+                    Semua <span id="tab-count-ALL" class="tab-count">0</span>
+                </button>
+                <button type="button" data-status="Reported" onclick="setStatusFilter('Reported')" class="status-tab">
+                    Reported <span id="tab-count-Reported" class="tab-count">0</span>
+                </button>
+                <button type="button" data-status="Diagnosing" onclick="setStatusFilter('Diagnosing')" class="status-tab">
+                    Diagnosing <span id="tab-count-Diagnosing" class="tab-count">0</span>
+                </button>
+                <button type="button" data-status="In Progress" onclick="setStatusFilter('In Progress')" class="status-tab">
+                    In Progress <span id="tab-count-In Progress" class="tab-count">0</span>
+                </button>
+                <button type="button" data-status="Waiting Part" onclick="setStatusFilter('Waiting Part')" class="status-tab">
+                    Waiting Part <span id="tab-count-Waiting Part" class="tab-count">0</span>
+                </button>
+                <button type="button" data-status="Waiting Time" onclick="setStatusFilter('Waiting Time')" class="status-tab">
+                    Waiting Time <span id="tab-count-Waiting Time" class="tab-count">0</span>
+                </button>
+                <button type="button" data-status="Terselesaikan" onclick="setStatusFilter('Terselesaikan')" class="status-tab">
+                    Terselesaikan / Close <span id="tab-count-Terselesaikan" class="tab-count">0</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm-grid-2 lg-grid-6 gap-2 items-center">
+                <div class="lg-span-2">
+                    <input type="text" id="filter-search" oninput="renderAll()" placeholder="Cari mesin, alarm, gejala, sparepart, atau PIC...">
+                </div>
+                <div>
+                    <select id="filter-line" onchange="onFilterLineChange()" style="font-weight:600;">
+                        <option value="ALL">Semua Lini Produksi</option>
+                    </select>
+                </div>
+                <div>
+                    <select id="filter-subline" onchange="renderAll()" style="font-weight:600;">
+                        <option value="ALL">Semua Detail Jalur</option>
+                    </select>
+                </div>
+                <div>
+                    <select id="filter-priority" onchange="renderAll()" style="font-weight:600;">
+                        <option value="ALL">Semua Prioritas</option>
+                        <option value="Critical">Critical (Line Stop)</option>
+                        <option value="High">High (Mesin Stop)</option>
+                        <option value="Medium">Medium (Abnormal)</option>
+                        <option value="Low">Low (Minor)</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-1-5">
+                    <select id="filter-sort" onchange="renderAll()" style="font-weight:600;">
+                        <option value="newest">Urut: Terbaru</option>
+                        <option value="oldest">Urut: Terlama</option>
+                        <option value="priority">Urut: Prioritas</option>
+                        <option value="downtime">Urut: Downtime</option>
+                    </select>
+                    <button type="button" id="btn-clear-all-step1" onclick="handleClearAllClick()" class="btn btn-soft-rose shrink-0" title="Bersihkan Semua Data">
+                        <span>&#128465; Bersihkan Semua Data</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. PROBLEM MESIN CARDS SECTION -->
+        <section class="stack-sm">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2">
+                    <h2 style="margin:0; font-size:14px; font-weight:800; color:var(--text-main);">&#128295; Monitoring Problem Mesin &amp; Line</h2>
+                    <span id="badge-issues-visible" class="badge badge-reported">0</span>
+                </div>
+                <span id="history-mode-caption" style="font-size:11px; font-weight:600; color:var(--text-muted);">Tampilan: Hari Ini (Aktif)</span>
+            </div>
+
+            <div id="issues-grid" class="grid grid-cols-1 md-grid-2 lg-grid-3 gap-3"></div>
+        </section>
+
+        <!-- 6. ACTIVITY TAMBAHAN SECTION -->
+        <section class="card stack-md" style="padding:16px;">
+            <div class="flex flex-col sm-row sm-items-center justify-between gap-2" style="border-bottom:1px solid var(--border-color); padding-bottom:12px;">
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h2 style="margin:0; font-size:14px; font-weight:800; color:var(--text-main);">&#128203; Activity Tambahan (PM/Planned , KYM/I care/5S, Daily Check, Repair Sparepart , Overhaul, Kaizen)</h2>
+                        <span id="badge-activities-visible" class="badge badge-progress">0</span>
+                    </div>
+                    <p style="margin:3px 0 0; font-size:11px; color:var(--text-muted);">Pencatatan activity tambahan PM/Planned , KYM/I care/5S, Daily check machine, Repair Sparepart, Overhaul, dan Kaizen.</p>
+                </div>
+                <button type="button" onclick="openNewActivityModal()" class="btn btn-primary shrink-0">+ Activity</button>
+            </div>
+
+            <div id="activities-grid" class="grid grid-cols-1 md-grid-2 lg-grid-3 gap-3"></div>
+        </section>
+
+    </main>
+
+    <!-- MOBILE BOTTOM FLOATING ACTION BAR -->
+    <div class="mobile-bottom-bar md-hidden">
+        <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="openShareReportModal()" class="btn btn-success" style="padding:10px 6px;">Share</button>
+            <button type="button" onclick="openNewActivityModal()" class="btn btn-primary" style="padding:10px 6px;">+ Activity Lainnya</button>
+            <button type="button" onclick="openNewIssueModal()" class="btn btn-danger" style="padding:10px 6px;">+ Problem</button>
+        </div>
+    </div>
+
+    <!-- Datalist Preset Mesin -->
+    <datalist id="machine-presets">
+        <option value="OP10">
+        <option value="OP20">
+        <option value="OP30">
+        <option value="OP40">
+        <option value="OP50">
+        <option value="OP60">
+        <option value="OP70">
+        <option value="OP80A">
+        <option value="OP80B">
+        <option value="OP90">
+        <option value="OP100">
+        <option value="Leak Tester">
+        <option value="Washing Machine">
+        <option value="Gantry Loader">
+        <option value="AGV Unit">
+    </datalist>
+
+    <!-- =====================================================================
+         MODAL 1: LAPOR PROBLEM BARU (#modal-new-issue)
+         ===================================================================== -->
+    <div id="modal-new-issue" class="modal-overlay">
+        <div class="modal-panel wide">
+            <div class="modal-header">
+                <span style="font-size:13px; font-weight:800;">&#9888; Lapor Problem Mesin Baru</span>
+                <button type="button" onclick="closeModal('modal-new-issue')" style="color:#cbd5e1; font-size:20px; font-weight:700;">&times;</button>
+            </div>
+            <form id="form-new-issue" onsubmit="submitNewIssue(event)" class="modal-body stack-md">
+                <div class="grid grid-cols-1 sm-grid-3 gap-2-5">
+                    <div>
+                        <label class="field-label">Tanggal *</label>
+                        <input type="date" id="new-issue-date" required style="font-weight:700;">
+                    </div>
+                    <div>
+                        <label class="field-label">Lini Produksi *</label>
+                        <select id="new-issue-line" onchange="populateSublineSelect('new-issue-line', 'new-issue-subline')" required style="font-weight:700;"></select>
+                    </div>
+                    <div>
+                        <label class="field-label">Detail Jalur *</label>
+                        <select id="new-issue-subline" required style="font-weight:700;"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm-grid-3 gap-2-5">
+                    <div>
+                        <label class="field-label">Nama Mesin / OP *</label>
+                        <input type="text" id="new-issue-machine" list="machine-presets" required placeholder="Contoh: OP80A" style="font-weight:700;">
+                    </div>
+                    <div>
+                        <label class="field-label">Kategori *</label>
+                        <select id="new-issue-category" style="font-weight:600;">
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Electrical / PLC">Electrical / PLC</option>
+                            <option value="Hydraulic">Hydraulic</option>
+                            <option value="Pneumatic">Pneumatic</option>
+                            <option value="Tooling / Cutting">Tooling / Cutting</option>
+                            <option value="Coolant">Coolant</option>
+                            <option value="Robot / Loader">Robot / Loader</option>
+                            <option value="Quality / Leak">Quality / Leak</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label">Prioritas *</label>
+                        <select id="new-issue-priority" style="font-weight:700;">
+                            <option value="Critical">Critical (Line Stop)</option>
+                            <option value="High">High (Mesin Stop)</option>
+                            <option value="Medium" selected>Medium (Abnormal)</option>
+                            <option value="Low">Low (Minor)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm-grid-3 gap-2-5">
+                    <div>
+                        <label class="field-label">Kode Alarm (Opsional)</label>
+                        <input type="text" id="new-issue-alarm" placeholder="Contoh: AL-1024" style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">PIC Pelaksana *</label>
+                        <input type="text" id="new-issue-pic" required placeholder="Nama Teknisi / PIC" style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Status Awal</label>
+                        <select id="new-issue-status" style="font-weight:700;">
+                            <option value="Reported">Reported</option>
+                            <option value="Diagnosing">Diagnosing</option>
+                            <option value="In Progress" selected>In Progress</option>
+                            <option value="Waiting Part">Waiting Part</option>
+                            <option value="Waiting Time">Waiting Time</option>
+                            <option value="Terselesaikan">Terselesaikan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2-5">
+                    <div>
+                        <label class="field-label">Jam Mulai *</label>
+                        <input type="time" id="new-issue-start" required style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Jam Selesai (Opsional)</label>
+                        <input type="time" id="new-issue-end" style="font-weight:600;">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label">Gejala / Symptom Problem *</label>
+                    <textarea id="new-issue-symptom" rows="2" required placeholder="Contoh: Clamp spindle fault"></textarea>
+                </div>
+
+                <div>
+                    <label class="field-label">Action Plan / Tindakan Perbaikan *</label>
+                    <textarea id="new-issue-action" rows="2" required placeholder="Contoh: cleaning proximity sensor"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm-grid-2 gap-2-5">
+                    <div>
+                        <label class="field-label">Sparepart (Opsional)</label>
+                        <input type="text" id="new-issue-sparepart" placeholder="Contoh: Proximity E2E-X2D1-M1GJ" style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Detail Activity Awal (Opsional)</label>
+                        <input type="text" id="new-issue-detail" placeholder="Catatan tambahan pengecekan / trial">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label">Foto Dokumentasi (Kamera / Galeri)</label>
+                    <div class="photo-upload-row">
+                        <label class="file-btn">
+                            <span>&#128247; Ambil Foto Kamera</span>
+                            <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(this, 'new-issue')" class="hidden">
+                        </label>
+                        <label class="file-btn">
+                            <span>&#128444; Pilih dari Galeri</span>
+                            <input type="file" accept="image/*" onchange="handlePhotoUpload(this, 'new-issue')" class="hidden">
+                        </label>
+                        <button type="button" id="btn-clear-new-issue-photo" onclick="clearPhotoState('new-issue')" class="btn btn-sm btn-soft-rose hidden">Hapus Foto</button>
+                    </div>
+                    <img id="preview-new-issue-photo" class="hidden" style="margin-top:8px; max-height:110px; border-radius:8px; border:1px solid var(--border-color);" alt="Preview Foto">
+                </div>
+
+                <div class="flex justify-end gap-2" style="padding-top:8px; border-top:1px solid var(--border-color);">
+                    <button type="button" onclick="closeModal('modal-new-issue')" class="btn btn-subtle">Batal</button>
+                    <button type="submit" class="btn btn-danger">Simpan Problem</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: EDIT KARTU PROBLEM UTAMA (#modal-edit-issue)
+         ===================================================================== -->
+    <div id="modal-edit-issue" class="modal-overlay">
+        <div class="modal-panel wide">
+            <div class="modal-header amber">
+                <span style="font-size:13px; font-weight:800;">&#9998; Edit Data Laporan Problem</span>
+                <button type="button" onclick="closeModal('modal-edit-issue')" style="color:#ffffff; font-size:20px; font-weight:700;">&times;</button>
+            </div>
+            <form onsubmit="submitEditIssue(event)" class="modal-body stack-md">
+                <input type="hidden" id="edit-issue-id">
+                <div class="grid grid-cols-1 sm-grid-3 gap-2-5">
+                    <div>
+                        <label class="field-label">Tanggal *</label>
+                        <input type="date" id="edit-issue-date" required style="font-weight:700;">
+                    </div>
+                    <div>
+                        <label class="field-label">Lini Produksi *</label>
+                        <select id="edit-issue-line" onchange="populateSublineSelect('edit-issue-line', 'edit-issue-subline')" required style="font-weight:700;"></select>
+                    </div>
+                    <div>
+                        <label class="field-label">Detail Jalur *</label>
+                        <select id="edit-issue-subline" required style="font-weight:700;"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm-grid-3 gap-2-5">
+                    <div>
+                        <label class="field-label">Nama Mesin / OP *</label>
+                        <input type="text" id="edit-issue-machine" list="machine-presets" required style="font-weight:700;">
+                    </div>
+                    <div>
+                        <label class="field-label">Kategori *</label>
+                        <select id="edit-issue-category" style="font-weight:600;">
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Electrical / PLC">Electrical / PLC</option>
+                            <option value="Hydraulic">Hydraulic</option>
+                            <option value="Pneumatic">Pneumatic</option>
+                            <option value="Tooling / Cutting">Tooling / Cutting</option>
+                            <option value="Coolant">Coolant</option>
+                            <option value="Robot / Loader / AGV">Robot / Loader / AGV</option>
+                            <option value="Quality / Leak">Quality / Leak</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label">Prioritas *</label>
+                        <select id="edit-issue-priority" style="font-weight:700;">
+                            <option value="Critical">Critical (Line Stop)</option>
+                            <option value="High">High (Mesin Stop)</option>
+                            <option value="Medium">Medium (Abnormal)</option>
+                            <option value="Low">Low (Minor)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm-grid-3 gap-2-5">
+                    <div>
+                        <label class="field-label">Kode Alarm</label>
+                        <input type="text" id="edit-issue-alarm" style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">PIC *</label>
+                        <input type="text" id="edit-issue-pic" required style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Status</label>
+                        <select id="edit-issue-status" style="font-weight:700;">
+                            <option value="Reported">Reported</option>
+                            <option value="Diagnosing">Diagnosing</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Waiting Part">Waiting Part</option>
+                            <option value="Waiting Time">Waiting Time</option>
+                            <option value="Terselesaikan">Terselesaikan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2-5">
+                    <div>
+                        <label class="field-label">Jam Mulai *</label>
+                        <input type="time" id="edit-issue-start" required style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Jam Selesai</label>
+                        <input type="time" id="edit-issue-end" style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Downtime (Mnt)</label>
+                        <input type="number" id="edit-issue-downtime" min="0" style="font-weight:600;">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label">Gejala / Symptom Problem *</label>
+                    <textarea id="edit-issue-symptom" rows="2" required></textarea>
+                </div>
+
+                <div>
+                    <label class="field-label">Action Plan / Tindakan *</label>
+                    <textarea id="edit-issue-action" rows="2" required></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm-grid-2 gap-2-5">
+                    <div>
+                        <label class="field-label">Sparepart</label>
+                        <input type="text" id="edit-issue-sparepart" style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Detail Activity</label>
+                        <input type="text" id="edit-issue-detail">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label">Foto Dokumentasi</label>
+                    <div class="photo-upload-row">
+                        <label class="file-btn">
+                            <span>&#128247; Ganti via Kamera</span>
+                            <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(this, 'edit-issue')" class="hidden">
+                        </label>
+                        <label class="file-btn">
+                            <span>&#128444; Ganti dari Galeri</span>
+                            <input type="file" accept="image/*" onchange="handlePhotoUpload(this, 'edit-issue')" class="hidden">
+                        </label>
+                        <button type="button" id="btn-clear-edit-issue-photo" onclick="clearPhotoState('edit-issue')" class="btn btn-sm btn-soft-rose hidden">Hapus Foto</button>
+                    </div>
+                    <img id="preview-edit-issue-photo" class="hidden" style="margin-top:8px; max-height:110px; border-radius:8px; border:1px solid var(--border-color);" alt="Preview Foto">
+                </div>
+
+                <div class="flex justify-end gap-2" style="padding-top:8px; border-top:1px solid var(--border-color);">
+                    <button type="button" onclick="closeModal('modal-edit-issue')" class="btn btn-subtle">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: UPDATE PROGRESS & RIWAYAT LOG (#modal-update-log)
+         ===================================================================== -->
+    <div id="modal-update-log" class="modal-overlay">
+        <div class="modal-panel wide">
+            <div class="modal-header">
+                <div>
+                    <h3 id="update-log-title" style="margin:0; font-size:13px; font-weight:800;">Update Progress &amp; Riwayat Aktivitas Mesin</h3>
+                    <p id="update-log-subtitle" style="margin:2px 0 0; font-size:11px; color:#cbd5e1;">--</p>
+                </div>
+                <button type="button" onclick="closeModal('modal-update-log')" style="color:#cbd5e1; font-size:20px; font-weight:700;">&times;</button>
+            </div>
+            <div class="modal-body stack-lg">
+                <!-- Form Tambah Log Progres Baru -->
+                <form onsubmit="submitNewProgressLog(event)" class="stack-sm" style="background-color:var(--bg-muted); border:1px solid var(--border-color); border-radius:14px; padding:12px;">
+                    <div style="font-size:12px; font-weight:800; color:var(--text-main);">Tambah Update Progres Baru</div>
+                    <div class="grid grid-cols-1 sm-grid-2 gap-2-5">
+                        <div>
+                            <label class="field-label">Update Status *</label>
+                            <select id="log-new-status" style="font-weight:700;">
+                                <option value="Reported">Reported</option>
+                                <option value="Diagnosing">Diagnosing</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Waiting Part">Waiting Part</option>
+                                <option value="Waiting Time">Waiting Time</option>
+                                <option value="Terselesaikan">Terselesaikan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">PIC *</label>
+                            <input type="text" id="log-new-pic" required style="font-weight:600;">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2-5">
+                        <div>
+                            <label class="field-label">Jam Mulai</label>
+                            <input type="time" id="log-new-start" style="font-weight:600;">
+                        </div>
+                        <div>
+                            <label class="field-label">Jam Selesai</label>
+                            <input type="time" id="log-new-end" style="font-weight:600;">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm-grid-2 gap-2-5">
+                        <div>
+                            <label class="field-label">Sparepart (Opsional)</label>
+                            <input type="text" id="log-new-sparepart" placeholder="Part yang dipakai/diganti">
+                        </div>
+                        <div>
+                            <label class="field-label">Ringkasan Action *</label>
+                            <input type="text" id="log-new-action" required placeholder="Contoh: Replace gripper tool">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label">Catatan Detail Activity *</label>
+                        <textarea id="log-new-note" rows="2" required placeholder="Contoh: Trial tool change Ok"></textarea>
+                    </div>
+                    <div>
+                        <label class="field-label">Foto Log (Opsional)</label>
+                        <div class="photo-upload-row">
+                            <label class="file-btn">
+                                <span>&#128247; Kamera</span>
+                                <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(this, 'new-log')" class="hidden">
+                            </label>
+                            <label class="file-btn">
+                                <span>&#128444; Galeri</span>
+                                <input type="file" accept="image/*" onchange="handlePhotoUpload(this, 'new-log')" class="hidden">
+                            </label>
+                            <button type="button" id="btn-clear-new-log-photo" onclick="clearPhotoState('new-log')" class="btn btn-sm btn-soft-rose hidden">Hapus Foto</button>
+                        </div>
+                        <img id="preview-new-log-photo" class="hidden" style="margin-top:6px; max-height:90px; border-radius:8px;" alt="Preview Log">
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn btn-primary">Simpan Update Log</button>
+                    </div>
+                </form>
+
+                <!-- Form Inline Edit Individual Log -->
+                <div id="edit-single-log-box" class="hidden stack-sm" style="background-color:#fffbeb; border:1px solid #fcd34d; border-radius:14px; padding:12px; color:#78350f;">
+                    <div class="flex items-center justify-between" style="border-bottom:1px solid #fde68a; padding-bottom:6px;">
+                        <span style="font-size:12px; font-weight:800;">&#9998; Edit Riwayat Aktivitas Mesin</span>
+                        <button type="button" onclick="cancelEditSingleLog()" class="btn btn-sm btn-subtle">Batal</button>
+                    </div>
+                    <input type="hidden" id="edit-log-index">
+                    <div class="grid grid-cols-1 sm-grid-2 gap-2-5">
+                        <div>
+                            <label class="field-label">Status</label>
+                            <select id="edit-log-status" style="font-weight:700;">
+                                <option value="Reported">Reported</option>
+                                <option value="Diagnosing">Diagnosing</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Waiting Part">Waiting Part</option>
+                                <option value="Waiting Time">Waiting Time</option>
+                                <option value="Terselesaikan">Terselesaikan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">PIC *</label>
+                            <input type="text" id="edit-log-pic" style="font-weight:600;">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2-5">
+                        <div>
+                            <label class="field-label">Jam Mulai</label>
+                            <input type="time" id="edit-log-start" style="font-weight:600;">
+                        </div>
+                        <div>
+                            <label class="field-label">Jam Selesai</label>
+                            <input type="time" id="edit-log-end" style="font-weight:600;">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm-grid-2 gap-2-5">
+                        <div>
+                            <label class="field-label">Sparepart</label>
+                            <input type="text" id="edit-log-sparepart">
+                        </div>
+                        <div>
+                            <label class="field-label">Ringkasan Action</label>
+                            <input type="text" id="edit-log-action">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label">Catatan Detail Activity *</label>
+                        <textarea id="edit-log-note" rows="2"></textarea>
+                    </div>
+                    <div>
+                        <label class="field-label">Foto Log</label>
+                        <div class="photo-upload-row">
+                            <label class="file-btn">
+                                <span>&#128247; Kamera</span>
+                                <input type="file" accept="image/*" capture="environment" onchange="handlePhotoUpload(this, 'edit-log')" class="hidden">
+                            </label>
+                            <label class="file-btn">
+                                <span>&#128444; Galeri</span>
+                                <input type="file" accept="image/*" onchange="handlePhotoUpload(this, 'edit-log')" class="hidden">
+                            </label>
+                            <button type="button" id="btn-clear-edit-log-photo" onclick="clearPhotoState('edit-log')" class="btn btn-sm btn-soft-rose hidden">Hapus Foto</button>
+                        </div>
+                        <img id="preview-edit-log-photo" class="hidden" style="margin-top:6px; max-height:90px; border-radius:8px;" alt="Preview Edit Log">
+                    </div>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" onclick="cancelEditSingleLog()" class="btn btn-sm btn-subtle">Batal</button>
+                        <button type="button" onclick="saveEditedSingleLog()" class="btn btn-sm btn-primary">Simpan Perubahan Log</button>
+                    </div>
+                </div>
+
+                <!-- Daftar Riwayat Aktivitas Mesin -->
+                <div class="stack-sm">
+                    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Riwayat Aktivitas Mesin</div>
+                    <div id="issue-logs-list" class="stack-sm"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 4: TAMBAH ACTIVITY TAMBAHAN (#modal-new-activity)
+         ===================================================================== -->
+    <div id="modal-new-activity" class="modal-overlay">
+        <div class="modal-panel wide">
+            <div class="modal-header indigo">
+                <span style="font-size:13px; font-weight:800;">+ Tambah Activity Tambahan</span>
+                <button type="button" onclick="closeModal('modal-new-activity')" style="color:#ffffff; font-size:20px; font-weight:700;">&times;</button>
+            </div>
+            <form id="form-new-activity" onsubmit="submitNewActivity(event)" class="modal-body stack-md">
+                <div class="grid grid-cols-1 sm-grid-2 gap-2-5">
+                    <div>
+                        <label class="field-label">Tanggal *</label>
+                        <input type="date" id="new-act-date" required style="font-weight:700;">
+                    </div>
+                    <div>
+                        <label class="field-label">Jenis Activity *</label>
+                        <select id="new-act-type" onchange="onNewActivityTypeChange()" style="font-weight:700;">
+                            <option value="PM/Planned">PM/Planned </option>
+                            <option value="KYM/I care/5S">KYM/I care/5S</option>
+                            <option value="Daily check machine">Daily check machine</option>
+                            <option value="Repair Sparepart">Repair Sparepart</option>
+                            <option value="Overhaul / Inspection">Overhaul / Inspection</option>
+                            <option value="Kaizen / Improvement">Kaizen / Improvement</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm-grid-3 gap-2-5">
+                    <div>
+                        <label class="field-label">Area / Lini Produksi *</label>
+                        <select id="new-act-line" onchange="populateSublineSelect('new-act-line', 'new-act-subline')" required style="font-weight:700;"></select>
+                    </div>
+                    <div>
+                        <label class="field-label">Detail Jalur / Subline *</label>
+                        <select id="new-act-subline" required style="font-weight:700;"></select>
+                    </div>
+                    <div>
+                        <label class="field-label">Target Mesin / Sparepart *</label>
+                        <input type="text" id="new-act-target" required placeholder="Contoh: Op40 / Cyb KR, 5Item, Crs Wa, Cyh Wa" style="font-weight:700;">
+                    </div>
+                </div>
+
+                <!-- Kondisi Khusus Daily Check Machine -->
+                <div id="daily-check-finding-box" class="hidden stack-sm" style="background-color:#fffbeb; border:1px solid #fcd34d; border-radius:12px; padding:10px; color:#78350f;">
+                    <div>
+                        <label class="field-label" style="color:#78350f;">Temuan Problem Mesin (Opsional - Isi jika ada temuan)</label>
+                        <input type="text" id="new-act-finding" oninput="onDailyFindingInput()" placeholder="Contoh: Kebocoran coolant pada pipa spindle OP30">
+                    </div>
+                    <label id="auto-register-problem-row" class="hidden items-center gap-2" style="font-size:11px; font-weight:800; color:#be123c; cursor:pointer;">
+                        <input type="checkbox" id="chk-auto-register-problem" checked style="width:14px; height:14px; margin:0;">
+                        <span>Daftarkan temuan ini otomatis ke daftar Problem Mesin aktif</span>
+                    </label>
+                </div>
+
+                <div>
+                    <label class="field-label">Ringkasan Action / Problem Terkait *</label>
+                    <input type="text" id="new-act-summary" required placeholder="Contoh: Tool 6 Jatuh saat ATC / Check keabnormalan pada mesin" style="font-weight:600;">
+                </div>
+
+                <div>
+                    <label class="field-label">Detail Activity *</label>
+                    <textarea id="new-act-detail" rows="2" required placeholder="Contoh: investigasi Tool 6 Drop saat ATC ( detail activity terlampir di board rest area KR )"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 sm-grid-4 gap-2-5">
+                    <div>
+                        <label class="field-label">PIC *</label>
+                        <input type="text" id="new-act-pic" required placeholder="Nama PIC" style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Status</label>
+                        <select id="new-act-status" style="font-weight:700;">
+                            <option value="Selesai" selected>Selesai</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Open">Open</option>
+                            <option value="Monitoring">Monitoring</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label">Jam Mulai</label>
+                        <input type="time" id="new-act-start" style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Jam Selesai</label>
+                        <input type="time" id="new-act-end" style="font-weight:600;">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2" style="padding-top:8px; border-top:1px solid var(--border-color);">
+                    <button type="button" onclick="closeModal('modal-new-activity')" class="btn btn-subtle">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Activity</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 5: EDIT ACTIVITY TAMBAHAN (#modal-edit-activity)
+         ===================================================================== -->
+    <div id="modal-edit-activity" class="modal-overlay">
+        <div class="modal-panel wide">
+            <div class="modal-header amber">
+                <span style="font-size:13px; font-weight:800;">&#9998; Edit Activity Tambahan</span>
+                <button type="button" onclick="closeModal('modal-edit-activity')" style="color:#ffffff; font-size:20px; font-weight:700;">&times;</button>
+            </div>
+            <form onsubmit="submitEditActivity(event)" class="modal-body stack-md">
+                <input type="hidden" id="edit-act-id">
+                <div class="grid grid-cols-1 sm-grid-2 gap-2-5">
+                    <div>
+                        <label class="field-label">Tanggal *</label>
+                        <input type="date" id="edit-act-date" required style="font-weight:700;">
+                    </div>
+                    <div>
+                        <label class="field-label">Jenis Activity *</label>
+                        <select id="edit-act-type" style="font-weight:700;">
+                            <option value="PM/Planned ">PM/Planned </option>
+                            <option value="KYM/I care/5S">KYM/I care/5S</option>
+                            <option value="Daily check machine">Daily check machine</option>
+                            <option value="Repair Sparepart">Repair Sparepart</option>
+                            <option value="Overhaul / Inspection">Overhaul / Inspection</option>
+                            <option value="Kaizen / Improvement">Kaizen / Improvement</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm-grid-3 gap-2-5">
+                    <div>
+                        <label class="field-label">Area / Lini Produksi *</label>
+                        <select id="edit-act-line" onchange="populateSublineSelect('edit-act-line', 'edit-act-subline')" required style="font-weight:700;"></select>
+                    </div>
+                    <div>
+                        <label class="field-label">Detail Jalur / Subline *</label>
+                        <select id="edit-act-subline" required style="font-weight:700;"></select>
+                    </div>
+                    <div>
+                        <label class="field-label">Target Mesin / Sparepart *</label>
+                        <input type="text" id="edit-act-target" required style="font-weight:700;">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label">Temuan Problem (Opsional)</label>
+                    <input type="text" id="edit-act-finding">
+                </div>
+
+                <div>
+                    <label class="field-label">Ringkasan Action *</label>
+                    <input type="text" id="edit-act-summary" required style="font-weight:600;">
+                </div>
+
+                <div>
+                    <label class="field-label">Detail Activity *</label>
+                    <textarea id="edit-act-detail" rows="2" required></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 sm-grid-4 gap-2-5">
+                    <div>
+                        <label class="field-label">PIC *</label>
+                        <input type="text" id="edit-act-pic" required style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Status</label>
+                        <select id="edit-act-status" style="font-weight:700;">
+                            <option value="Selesai">Selesai</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Open">Open</option>
+                            <option value="Monitoring">Monitoring</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label">Jam Mulai</label>
+                        <input type="time" id="edit-act-start" style="font-weight:600;">
+                    </div>
+                    <div>
+                        <label class="field-label">Jam Selesai</label>
+                        <input type="time" id="edit-act-end" style="font-weight:600;">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2" style="padding-top:8px; border-top:1px solid var(--border-color);">
+                    <button type="button" onclick="closeModal('modal-edit-activity')" class="btn btn-subtle">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 6: UPDATE & RIWAYAT DETAIL ACTIVITY (#modal-update-activity)
+         ===================================================================== -->
+    <div id="modal-update-activity" class="modal-overlay">
+        <div class="modal-panel wide">
+            <div class="modal-header indigo">
+                <div>
+                    <h3 id="update-act-title" style="margin:0; font-size:13px; font-weight:800;">Riwayat Detail Activity</h3>
+                    <p id="update-act-subtitle" style="margin:2px 0 0; font-size:11px; color:#e0e7ff;">--</p>
+                </div>
+                <button type="button" onclick="closeModal('modal-update-activity')" style="color:#ffffff; font-size:20px; font-weight:700;">&times;</button>
+            </div>
+            <div class="modal-body stack-lg">
+                <!-- Tambah Entri Detail Baru -->
+                <form onsubmit="submitNewActivityDetail(event)" class="stack-sm" style="background-color:var(--bg-muted); border:1px solid var(--border-color); border-radius:14px; padding:12px;">
+                    <div style="font-size:12px; font-weight:800; color:var(--text-main);">Tambah Log Detail Activity</div>
+                    <div class="grid grid-cols-1 sm-grid-2 gap-2-5">
+                        <div>
+                            <label class="field-label">Status</label>
+                            <select id="act-det-status" style="font-weight:700;">
+                                <option value="Selesai">Selesai</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Open">Open</option>
+                                <option value="Monitoring">Monitoring</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">PIC *</label>
+                            <input type="text" id="act-det-pic" required style="font-weight:600;">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2-5">
+                        <div>
+                            <label class="field-label">Jam Mulai</label>
+                            <input type="time" id="act-det-start" style="font-weight:600;">
+                        </div>
+                        <div>
+                            <label class="field-label">Jam Selesai</label>
+                            <input type="time" id="act-det-end" style="font-weight:600;">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label">Catatan Detail *</label>
+                        <textarea id="act-det-note" rows="2" required placeholder="Detail progres pekerjaan..."></textarea>
+                    </div>
+                    <div class="flex justify-end">
+                        <button type="submit" class="btn btn-primary">Simpan Detail</button>
+                    </div>
+                </form>
+
+                <!-- Inline Edit Entri Detail Activity -->
+                <div id="edit-single-act-detail-box" class="hidden stack-sm" style="background-color:#eef2ff; border:1px solid #a5b4fc; border-radius:14px; padding:12px; color:#312e81;">
+                    <div class="flex items-center justify-between" style="border-bottom:1px solid #c7d2fe; padding-bottom:6px;">
+                        <span style="font-size:12px; font-weight:800;">&#9998; Edit Riwayat Detail Activity</span>
+                        <button type="button" onclick="cancelEditSingleActDetail()" class="btn btn-sm btn-subtle">Batal</button>
+                    </div>
+                    <input type="hidden" id="edit-act-det-index">
+                    <div class="grid grid-cols-1 sm-grid-2 gap-2-5">
+                        <div>
+                            <label class="field-label">Status</label>
+                            <select id="edit-act-det-status" style="font-weight:700;">
+                                <option value="Selesai">Selesai</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Open">Open</option>
+                                <option value="Monitoring">Monitoring</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="field-label">PIC *</label>
+                            <input type="text" id="edit-act-det-pic" style="font-weight:600;">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2-5">
+                        <div>
+                            <label class="field-label">Jam Mulai</label>
+                            <input type="time" id="edit-act-det-start" style="font-weight:600;">
+                        </div>
+                        <div>
+                            <label class="field-label">Jam Selesai</label>
+                            <input type="time" id="edit-act-det-end" style="font-weight:600;">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label">Catatan Detail *</label>
+                        <textarea id="edit-act-det-note" rows="2"></textarea>
+                    </div>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" onclick="cancelEditSingleActDetail()" class="btn btn-sm btn-subtle">Batal</button>
+                        <button type="button" onclick="saveEditedSingleActDetail()" class="btn btn-sm btn-primary">Simpan Perubahan</button>
+                    </div>
+                </div>
+
+                <!-- Daftar Riwayat Detail Activity -->
+                <div class="stack-sm">
+                    <div style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Riwayat Detail Activity</div>
+                    <div id="activity-details-list" class="stack-sm"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 7: WHATSAPP SHARE REPORT (#modal-share-report)
+         ===================================================================== -->
+    <div id="modal-share-report" class="modal-overlay">
+        <div class="modal-panel wide">
+            <div class="modal-header emerald">
+                <span style="font-size:13px; font-weight:800;">&#9993; Share Laporan Shift ke WhatsApp</span>
+                <button type="button" onclick="closeModal('modal-share-report')" style="color:#ffffff; font-size:20px; font-weight:700;">&times;</button>
+            </div>
+            <div class="modal-body stack-md">
+                <div class="flex flex-wrap items-center justify-between gap-2" style="background-color:var(--bg-muted); border:1px solid var(--border-color); border-radius:12px; padding:10px;">
+                    <div class="flex flex-wrap items-center gap-1-5">
+                        <span style="font-size:11px; font-weight:800; color:var(--text-muted);">Preset:</span>
+                        <button type="button" onclick="setShareTimePreset('07:15', '20:00')" class="btn btn-sm btn-subtle">07:15 - 20:00</button>
+                        <button type="button" onclick="setShareTimePreset('20:00', '07:00')" class="btn btn-sm btn-subtle">20:00 - 07:00</button>
+                        <button type="button" onclick="setShareTimePreset('07:15', '16:00')" class="btn btn-sm btn-subtle">07:15 - 16:00</button>
+                    </div>
+                    <div class="flex items-center gap-1-5">
+                        <input type="time" id="share-start-time" value="07:15" onchange="refreshShareReportPreview()" style="width:auto; padding:5px 8px; font-weight:700;">
+                        <span style="font-size:11px; font-weight:700;">-</span>
+                        <input type="time" id="share-end-time" value="20:00" onchange="refreshShareReportPreview()" style="width:auto; padding:5px 8px; font-weight:700;">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-4" style="font-size:11px; font-weight:700;">
+                    <label class="inline-flex items-center gap-1-5" style="cursor:pointer;">
+                        <input type="checkbox" id="chk-share-resolved" checked onchange="refreshShareReportPreview()" style="width:14px; height:14px; margin:0;">
+                        <span>Sertakan Close / Selesai</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1-5" style="cursor:pointer;">
+                        <input type="checkbox" id="chk-share-details" onchange="refreshShareReportPreview()" style="width:14px; height:14px; margin:0;">
+                        <span>Sertakan Detail Riwayat Log</span>
+                    </label>
+                    <label class="inline-flex items-center gap-1-5" style="cursor:pointer;">
+                        <input type="checkbox" id="chk-share-extra" checked onchange="refreshShareReportPreview()" style="width:14px; height:14px; margin:0;">
+                        <span>Sertakan Activity Tambahan</span>
+                    </label>
+                </div>
+
+                <div>
+                    <label class="field-label">Preview Pesan WhatsApp</label>
+                    <textarea id="share-report-textarea" rows="17" class="font-mono-code whitespace-pre-wrap" style="font-size:11px; line-height:1.45;"></textarea>
+                </div>
+
+                <div class="flex flex-wrap justify-end gap-2">
+                    <button type="button" onclick="copyShareReport()" class="btn btn-subtle">Salin ke Clipboard</button>
+                    <a id="btn-wa-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="text-decoration:none;">Buka WhatsApp</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 8: SYNC CLOUD & BACKUP JSON (#modal-cloud-sync)
+         ===================================================================== -->
+    <div id="modal-cloud-sync" class="modal-overlay">
+        <div class="modal-panel wide">
+            <div class="modal-header">
+                <span style="font-size:13px; font-weight:800;">&#9729; Sync Cloud (Google Sheets) &amp; Backup / Restore JSON</span>
+                <button type="button" onclick="closeModal('modal-cloud-sync')" style="color:#cbd5e1; font-size:20px; font-weight:700;">&times;</button>
+            </div>
+            <div class="modal-body stack-md">
+                <!-- JSON Backup & Restore -->
+                <div class="stack-sm" style="background-color:var(--bg-muted); border:1px solid var(--border-color); border-radius:14px; padding:12px;">
+                    <div style="font-size:12px; font-weight:800; color:var(--text-main);">Backup &amp; Restore Lokal (Anti-Hilang Data)</div>
+                    <p style="margin:0; font-size:11px; color:var(--text-muted);">Unduh salinan seluruh data problem &amp; activity ke file <code>.json</code> atau pulihkan kembali kapan saja tanpa menimpa data lain (Smart Merge).</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="downloadJsonBackup()" class="btn btn-primary">&#8681; Download Backup JSON</button>
+                        <label class="btn btn-subtle" style="cursor:pointer; margin:0;">
+                            <span>&#8679; Upload Restore JSON</span>
+                            <input type="file" accept=".json,application/json" onchange="uploadJsonRestore(this)" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Google Apps Script Sync -->
+                <div class="stack-sm">
+                    <label class="field-label">URL Web App Google Apps Script</label>
+                    <input type="url" id="cloud-script-url-input" placeholder="https://script.google.com/macros/s/.../exec">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="saveAndSyncCloudUrl()" class="btn btn-success">Simpan &amp; Sync Sekarang</button>
+                        <button type="button" onclick="syncFromCloud(false)" class="btn btn-subtle">Tarik &amp; Gabungkan Data</button>
+                        <button type="button" onclick="disconnectCloudUrl()" class="btn btn-soft-rose">Putuskan Cloud</button>
+                    </div>
+                </div>
+
+                <div class="stack-sm">
+                    <div class="flex items-center justify-between">
+                        <label class="field-label" style="margin:0;">Script Google Apps Script (Copy &amp; Deploy Web App)</label>
+                        <button type="button" onclick="copyAppsScriptSnippet()" class="btn btn-sm btn-subtle">Salin Kode</button>
+                    </div>
+                    <textarea id="apps-script-snippet" rows="7" readonly class="font-mono-code" style="font-size:10px; background-color:var(--bg-muted);">function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName('MachineMonitorDB') || ss.insertSheet('MachineMonitorDB');
+  const raw = sh.getRange('A1').getValue();
+  const payload = raw ? JSON.parse(raw) : { issues: [], activities: [] };
+  return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName('MachineMonitorDB') || ss.insertSheet('MachineMonitorDB');
+  sh.getRange('A1').setValue(e.postData.contents);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 9: PANDUAN APP HP / PWA (#modal-pwa)
+         ===================================================================== -->
+    <div id="modal-pwa" class="modal-overlay">
+        <div class="modal-panel">
+            <div class="modal-header">
+                <span style="font-size:13px; font-weight:800;">&#128241; Panduan Pasang Aplikasi di HP (PWA)</span>
+                <button type="button" onclick="closeModal('modal-pwa')" style="color:#cbd5e1; font-size:20px; font-weight:700;">&times;</button>
+            </div>
+            <div class="modal-body stack-md" style="font-size:12px;">
+                <div>
+                    <div style="font-weight:800; color:var(--text-main);">1. Android (Google Chrome)</div>
+                    <p style="margin:4px 0 0; color:var(--text-muted);">Buka aplikasi ini di <strong>Google Chrome</strong> &rarr; ketuk menu titik tiga (&#8942;) di pojok kanan atas &rarr; pilih <strong>Tambahkan ke layar utama</strong> (Add to Home screen).</p>
+                </div>
+                <div>
+                    <div style="font-weight:800; color:var(--text-main);">2. iPhone / iPad (Safari)</div>
+                    <p style="margin:4px 0 0; color:var(--text-muted);">Buka di <strong>Safari</strong> &rarr; ketuk ikon <strong>Share</strong> di bagian bawah &rarr; pilih <strong>Add to Home Screen</strong>.</p>
+                </div>
+                <div class="flex justify-end">
+                    <button type="button" onclick="closeModal('modal-pwa')" class="btn btn-primary">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX ZOOM FOTO -->
+    <div id="modal-lightbox" class="modal-overlay" onclick="closeModal('modal-lightbox')">
+        <div style="max-width:92vw; max-height:90vh; position:relative;" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeModal('modal-lightbox')" style="position:absolute; top:-34px; right:0; color:#ffffff; font-size:24px; font-weight:800;">&times;</button>
+            <img id="lightbox-img" src="" style="max-width:92vw; max-height:84vh; border-radius:12px; display:block;" alt="Zoom Foto">
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-box" class="toast-box">
+        <span style="color:#34d399;">&#10003;</span>
+        <span id="toast-message">Siap</span>
+    </div>
+
+    <!-- =====================================================================
+         APPLICATION JAVASCRIPT ENGINE (COMPLETE & BUG-FREE)
+         ===================================================================== -->
+    <script>
+        /* =====================================================================
+           1. CONSTANTS, LINE DEFINITIONS & APPLICATION STATE
+           ===================================================================== */
+        const STORAGE_KEY_ISSUES = 'adm_mtn_east_issues_v4';
+        const STORAGE_KEY_ACTIVITIES = 'adm_mtn_east_activities_v4';
+        const STORAGE_KEY_SETTINGS = 'adm_mtn_east_settings_v4';
+
+        const LINE_SUBLINES = {
+            'Machining WA': ['Cyb WA', 'Crsh WA', 'Cyh WA'],
+            'Machining KR': ['Cyb KR', 'Crsh KR', 'Cyh KR', 'Tcc KR', 'Gudang KR', 'Rest Area KR'],
+            'Machining SZ/5 Item': ['Cyh 3Sz', 'CCH D40/D16', 'CCH D05E', 'Oil Pan D40', 'BPL D05E'],
+            'Machining NR/D11K': ['Cyb NR', 'Crsh NR', 'Cyh NR', 'D11K'],
+            'Lainnya': ['Area Overhaul', 'Rest Area Central', 'Workshop / Toolshop']
+        };
+
+        let issues = [];
+        let activities = [];
+        let activeStatusFilter = 'ALL';
+        let historyMode = 'today'; // 'today' | 'all' | 'date'
+        let selectedFilterDate = '';
+        let autoResetEnabled = true;
+        let lastAutoResetTag = '';
+        let cloudUrl = '';
+
+        let activeLogIssueId = null;
+        let activeDetailActivityId = null;
+
+        const photoBuffers = {
+            'new-issue': null,
+            'edit-issue': null,
+            'new-log': null,
+            'edit-log': null
+        };
+
+        let resetShiftConfirmTimer = null;
+        let clearAllConfirmTimer = null;
+
+        /* =====================================================================
+           2. INITIALIZATION & STORAGE PERSISTENCE
+           ===================================================================== */
+        document.addEventListener('DOMContentLoaded', function () {
+            populateAllLineSelects();
+            loadPersistedState();
+            startClockAndShiftLoop();
+            fetchKarawangWeather(false);
+            renderAll();
+
+            if (cloudUrl) {
+                syncFromCloud(true);
+                setInterval(function () {
+                    if (cloudUrl) syncFromCloud(true);
+                }, 20000);
+            }
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal-overlay.open').forEach(function (m) {
+                        m.classList.remove('open');
+                    });
+                }
+            });
+        });
+
+        function populateAllLineSelects() {
+            const lines = Object.keys(LINE_SUBLINES);
+            const filterLine = document.getElementById('filter-line');
+            lines.forEach(function (l) {
+                const opt = document.createElement('option');
+                opt.value = l;
+                opt.textContent = l;
+                filterLine.appendChild(opt);
+            });
+
+            ['new-issue-line', 'edit-issue-line', 'new-act-line', 'edit-act-line'].forEach(function (selId) {
+                const el = document.getElementById(selId);
+                if (!el) return;
+                el.innerHTML = lines.map(function (l) {
+                    return '<option value="' + escapeHTML(l) + '">' + escapeHTML(l) + '</option>';
+                }).join('');
+            });
+
+            populateSublineSelect('new-issue-line', 'new-issue-subline');
+            populateSublineSelect('edit-issue-line', 'edit-issue-subline');
+            populateSublineSelect('new-act-line', 'new-act-subline');
+            populateSublineSelect('edit-act-line', 'edit-act-subline');
+        }
+
+        function populateSublineSelect(lineSelectId, sublineSelectId, selectedValue) {
+            const lineVal = document.getElementById(lineSelectId).value;
+            const subSelect = document.getElementById(sublineSelectId);
+            const subs = LINE_SUBLINES[lineVal] || ['General'];
+            subSelect.innerHTML = subs.map(function (s) {
+                return '<option value="' + escapeHTML(s) + '">' + escapeHTML(s) + '</option>';
+            }).join('');
+            if (selectedValue) {
+                if (subs.indexOf(selectedValue) === -1) {
+                    const extraOpt = document.createElement('option');
+                    extraOpt.value = selectedValue;
+                    extraOpt.textContent = selectedValue;
+                    subSelect.appendChild(extraOpt);
+                }
+                subSelect.value = selectedValue;
+            }
+        }
+
+        function onFilterLineChange() {
+            const lineVal = document.getElementById('filter-line').value;
+            const subSelect = document.getElementById('filter-subline');
+            subSelect.innerHTML = '<option value="ALL">Semua Detail Jalur</option>';
+            if (lineVal !== 'ALL' && LINE_SUBLINES[lineVal]) {
+                LINE_SUBLINES[lineVal].forEach(function (s) {
+                    const opt = document.createElement('option');
+                    opt.value = s;
+                    opt.textContent = s;
+                    subSelect.appendChild(opt);
+                });
+            }
+            renderAll();
+        }
+
+        function loadPersistedState() {
+            try {
+                const rawSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+                if (rawSettings) {
+                    const st = JSON.parse(rawSettings);
+                    if (typeof st.autoResetEnabled === 'boolean') {
+                        autoResetEnabled = st.autoResetEnabled;
+                        document.getElementById('chk-auto-reset').checked = autoResetEnabled;
+                    }
+                    if (st.lastAutoResetTag) lastAutoResetTag = st.lastAutoResetTag;
+                    if (st.cloudUrl) cloudUrl = st.cloudUrl;
+                    if (st.darkMode) {
+                        document.documentElement.classList.add('dark');
+                        document.getElementById('themeIcon').innerHTML = '&#9728;';
+                    }
+                }
+            } catch (e) {
+                console.warn('Settings load error', e);
+            }
+
+            try {
+                const rawIssues = localStorage.getItem(STORAGE_KEY_ISSUES);
+                issues = rawIssues ? JSON.parse(rawIssues) : [];
+                if (!Array.isArray(issues)) issues = [];
+            } catch (e) {
+                issues = [];
+            }
+
+            try {
+                const rawActs = localStorage.getItem(STORAGE_KEY_ACTIVITIES);
+                activities = rawActs ? JSON.parse(rawActs) : [];
+                if (!Array.isArray(activities)) activities = [];
+            } catch (e) {
+                activities = [];
+            }
+
+            updateCloudStatusUI(cloudUrl ? 'connected' : 'offline');
+        }
+
+        function persistSettings() {
+            try {
+                localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
+                    autoResetEnabled: autoResetEnabled,
+                    lastAutoResetTag: lastAutoResetTag,
+                    cloudUrl: cloudUrl,
+                    darkMode: document.documentElement.classList.contains('dark')
+                }));
+            } catch (e) {
+                console.warn('Save settings failed', e);
+            }
+        }
+
+        function persistIssues() {
+            try {
+                localStorage.setItem(STORAGE_KEY_ISSUES, JSON.stringify(issues));
+            } catch (e) {
+                showToast('Memori browser penuh! Gunakan Backup JSON atau hapus foto lama.');
+            }
+            if (cloudUrl) pushToCloud(true);
+        }
+
+        function persistActivities() {
+            try {
+                localStorage.setItem(STORAGE_KEY_ACTIVITIES, JSON.stringify(activities));
+            } catch (e) {
+                showToast('Gagal menyimpan activity tambahan.');
+            }
+            if (cloudUrl) pushToCloud(true);
+        }
+
+        /* =====================================================================
+           3. LIVE CLOCK, SHIFT DETECTION, WEATHER & AUTO-RESET
+           ===================================================================== */
+        function getShiftInfo(now) {
+            const d = now || new Date();
+            const mins = d.getHours() * 60 + d.getMinutes();
+            const s1Start = 7 * 60 + 15; // 07:15
+            const s2Start = 20 * 60;     // 20:00
+            if (mins >= s1Start && mins < s2Start) {
+                return { name: 'Shift 1', badge: 'Shift 1 07:15-20:00' };
+            }
+            return { name: 'Shift 2', badge: 'Shift 2 20:00-07:00' };
+        }
+
+        function formatIndoDate(dateObjOrYMD) {
+            let d;
+            if (typeof dateObjOrYMD === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateObjOrYMD)) {
+                const parts = dateObjOrYMD.split('-');
+                d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            } else {
+                d = dateObjOrYMD instanceof Date ? dateObjOrYMD : new Date(dateObjOrYMD || Date.now());
+            }
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            return days[d.getDay()] + ', ' + String(d.getDate()).padStart(2, '0') + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+        }
+
+        function startClockAndShiftLoop() {
+            function tick() {
+                const now = new Date();
+                document.getElementById('liveDateText').textContent = formatIndoDate(now);
+                document.getElementById('liveClockText').textContent =
+                    String(now.getHours()).padStart(2, '0') + ':' +
+                    String(now.getMinutes()).padStart(2, '0') + ':' +
+                    String(now.getSeconds()).padStart(2, '0');
+                document.getElementById('shiftBadge').textContent = getShiftInfo(now).badge;
+
+                checkAutoShiftReset(now);
+            }
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        function checkAutoShiftReset(now) {
+            if (!autoResetEnabled) return;
+            const hh = now.getHours();
+            const mm = now.getMinutes();
+            const ymd = getTodayYMD(now);
+            let tag = '';
+            if (hh === 7 && mm >= 15) tag = ymd + '-0715';
+            if (hh === 20 && mm >= 0) tag = ymd + '-2000';
+
+            if (tag && tag !== lastAutoResetTag) {
+                lastAutoResetTag = tag;
+                persistSettings();
+                archiveClosedShiftItems(true);
+            }
+        }
+
+        function toggleAutoReset(checked) {
+            autoResetEnabled = checked;
+            persistSettings();
+            showToast(checked ? 'Auto-Reset Ganti Shift aktif (07:15 & 20:00)' : 'Auto-Reset Ganti Shift nonaktif');
+        }
+
+        function handleResetShiftClick() {
+            const btn = document.getElementById('btn-reset-shift-step1');
+            if (btn.dataset.confirming === '1') {
+                clearTimeout(resetShiftConfirmTimer);
+                btn.dataset.confirming = '0';
+                btn.className = 'btn btn-soft-amber';
+                btn.innerHTML = '<span>&#8635; Tutup &amp; Reset Shift</span>';
+                archiveClosedShiftItems(false);
+            } else {
+                btn.dataset.confirming = '1';
+                btn.className = 'btn btn-danger';
+                btn.innerHTML = '<span>Klik Sekali Lagi untuk Konfirmasi Reset</span>';
+                resetShiftConfirmTimer = setTimeout(function () {
+                    btn.dataset.confirming = '0';
+                    btn.className = 'btn btn-soft-amber';
+                    btn.innerHTML = '<span>&#8635; Tutup &amp; Reset Shift</span>';
+                }, 4000);
+            }
+        }
+
+        function archiveClosedShiftItems(isAuto) {
+            const now = Date.now();
+            let count = 0;
+            issues.forEach(function (i) {
+                if (!i.archived && i.status === 'Terselesaikan') {
+                    i.archived = true;
+                    i.archivedAt = now;
+                    count++;
+                }
+            });
+            activities.forEach(function (a) {
+                if (!a.archived) {
+                    a.archived = true;
+                    a.archivedAt = now;
+                    count++;
+                }
+            });
+            persistIssues();
+            persistActivities();
+            renderAll();
+            showToast((isAuto ? 'Auto-Reset Shift: ' : 'Shift ditutup: ') + count + ' item selesai diarsipkan.');
+        }
+
+        function handleClearAllClick() {
+            const btn = document.getElementById('btn-clear-all-step1');
+            if (btn.dataset.confirming === '1') {
+                clearTimeout(clearAllConfirmTimer);
+                btn.dataset.confirming = '0';
+                btn.className = 'btn btn-soft-rose shrink-0';
+                btn.innerHTML = '<span>&#128465; Bersihkan Semua Data</span>';
+                issues = [];
+                activities = [];
+                persistIssues();
+                persistActivities();
+                renderAll();
+                showToast('Seluruh data lokal telah dibersihkan.');
+            } else {
+                btn.dataset.confirming = '1';
+                btn.className = 'btn btn-danger shrink-0';
+                btn.innerHTML = '<span>Konfirmasi Hapus Semua?</span>';
+                clearAllConfirmTimer = setTimeout(function () {
+                    btn.dataset.confirming = '0';
+                    btn.className = 'btn btn-soft-rose shrink-0';
+                    btn.innerHTML = '<span>&#128465; Bersihkan Semua Data</span>';
+                }, 4000);
+            }
+        }
+
+        async function fetchKarawangWeather(manual) {
+            const btn = document.getElementById('weatherBtn');
+            if (manual) btn.textContent = 'Karawang ...';
+            try {
+                const res = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-6.3036&longitude=107.2907&current_weather=true');
+                const data = await res.json();
+                if (data && data.current_weather && typeof data.current_weather.temperature === 'number') {
+                    const temp = Math.round(data.current_weather.temperature);
+                    btn.textContent = 'Karawang ' + temp + '°C';
+                    if (manual) showToast('Cuaca Karawang diperbarui: ' + temp + '°C');
+                    return;
+                }
+            } catch (e) {
+                // Offline fallback
+            }
+            btn.textContent = 'Karawang 31°C';
+            if (manual) showToast('Mode offline: menampilkan suhu estimasi Karawang 31°C');
+        }
+
+        /* =====================================================================
+           4. HISTORY MODE FILTERING & RENDERING
+           ===================================================================== */
+        function setHistoryMode(mode) {
+            historyMode = mode;
+            if (mode !== 'date') {
+                selectedFilterDate = '';
+                document.getElementById('filter-date').value = '';
+            }
+            updateHistoryControlsUI();
+            renderAll();
+        }
+
+        function onFilterDateChange(val) {
+            if (!val) {
+                setHistoryMode('today');
+                return;
+            }
+            historyMode = 'date';
+            selectedFilterDate = val;
+            updateHistoryControlsUI();
+            renderAll();
+        }
+
+        function updateHistoryControlsUI() {
+            const btnToday = document.getElementById('btn-history-today');
+            const btnAll = document.getElementById('btn-history-all');
+            const caption = document.getElementById('history-mode-caption');
+
+            btnToday.className = historyMode === 'today' ? 'btn btn-primary' : 'btn btn-subtle';
+            btnAll.className = historyMode === 'all' ? 'btn btn-primary' : 'btn btn-subtle';
+
+            if (historyMode === 'today') {
+                caption.textContent = 'Tampilan: Hari Ini (Aktif)';
+            } else if (historyMode === 'all') {
+                caption.textContent = 'Tampilan: Semua Riwayat (Termasuk Arsip Shift)';
+            } else {
+                caption.textContent = 'Tampilan: Tanggal ' + formatIndoDate(selectedFilterDate);
+            }
+        }
+
+        function filterRecordsByHistory(records, isIssue) {
+            const today = getTodayYMD();
+            return (records || []).filter(function (rec) {
+                const recDate = rec.date || getTodayYMD(rec.createdAt);
+                if (historyMode === 'all') return true;
+                if (historyMode === 'date') return recDate === selectedFilterDate;
+                // mode === 'today'
+                if (rec.archived) return false;
+                if (isIssue && rec.status !== 'Terselesaikan') return true;
+                return recDate === today;
+            });
+        }
+
+        function updateArchivedPill() {
+            const pill = document.getElementById('archived-indicator-pill');
+            const txt = document.getElementById('archived-indicator-text');
+            const archCount =
+                issues.filter(function (i) { return Boolean(i.archived); }).length +
+                activities.filter(function (a) { return Boolean(a.archived); }).length;
+
+            if (archCount > 0 && historyMode !== 'all') {
+                txt.textContent = archCount + ' Arsip Shift Lalu';
+                pill.classList.remove('hidden');
+            } else {
+                pill.classList.add('hidden');
+            }
+        }
+
+        function setStatusFilter(status) {
+            activeStatusFilter = status;
+            document.querySelectorAll('#status-tabs-bar .status-tab').forEach(function (tab) {
+                if (tab.dataset.status === status) tab.classList.add('active');
+                else tab.classList.remove('active');
+            });
+            renderAll();
+        }
+
+        function computeDurationMinutes(startHHMM, endHHMM, fallbackMinutes) {
+            if (typeof fallbackMinutes === 'number' && fallbackMinutes > 0) return fallbackMinutes;
+            if (!startHHMM || !endHHMM) return Number(fallbackMinutes) || 0;
+            const p1 = startHHMM.split(':').map(Number);
+            const p2 = endHHMM.split(':').map(Number);
+            if (p1.length < 2 || p2.length < 2 || isNaN(p1[0]) || isNaN(p2[0])) return Number(fallbackMinutes) || 0;
+            let diff = (p2[0] * 60 + p2[1]) - (p1[0] * 60 + p1[1]);
+            if (diff < 0) diff += 24 * 60;
+            return diff;
+        }
+
+        function renderAll() {
+            const scopedIssues = filterRecordsByHistory(issues, true);
+            updateKPIAndTabCounts(scopedIssues);
+            renderIssuesGrid(scopedIssues);
+            renderActivitiesGrid();
+            updateArchivedPill();
+        }
+
+        function updateKPIAndTabCounts(scopedIssues) {
+            const active = scopedIssues.filter(function (i) { return i.status !== 'Terselesaikan'; });
+            const critical = active.filter(function (i) { return i.priority === 'Critical' || i.priority === 'High'; });
+            const wPart = active.filter(function (i) { return i.status === 'Waiting Part'; });
+            const wTime = active.filter(function (i) { return i.status === 'Waiting Time'; });
+            const closed = scopedIssues.filter(function (i) { return i.status === 'Terselesaikan'; });
+            const totalDowntime = active.reduce(function (sum, i) {
+                return sum + computeDurationMinutes(i.startTime, i.endTime, i.downtime);
+            }, 0);
+
+            document.getElementById('kpi-active').textContent = active.length;
+            document.getElementById('kpi-critical').textContent = critical.length;
+            document.getElementById('kpi-waiting-part').textContent = wPart.length;
+            document.getElementById('kpi-waiting-time').textContent = wTime.length;
+            document.getElementById('kpi-closed').textContent = closed.length;
+            document.getElementById('kpi-downtime').textContent = totalDowntime + ' mnt';
+
+            const statuses = ['ALL', 'Reported', 'Diagnosing', 'In Progress', 'Waiting Part', 'Waiting Time', 'Terselesaikan'];
+            statuses.forEach(function (st) {
+                const el = document.getElementById('tab-count-' + st);
+                if (!el) return;
+                el.textContent = st === 'ALL'
+                    ? scopedIssues.length
+                    : scopedIssues.filter(function (i) { return i.status === st; }).length;
+            });
+        }
+
+        function getStatusBadgeHTML(status) {
+            if (status === 'Terselesaikan' || status === 'Selesai') {
+                return '<span class="badge badge-closed">&#10003; ' + escapeHTML(status) + '</span>';
+            }
+            if (status === 'Waiting Part') return '<span class="badge badge-part">&#9203; Waiting Part</span>';
+            if (status === 'Waiting Time') return '<span class="badge badge-time">&#128337; Waiting Time</span>';
+            if (status === 'Diagnosing') return '<span class="badge badge-diag">&#128269; Diagnosing</span>';
+            if (status === 'Reported' || status === 'Open') return '<span class="badge badge-reported">&#9888; ' + escapeHTML(status) + '</span>';
+            return '<span class="badge badge-progress">&#9881; ' + escapeHTML(status || 'In Progress') + '</span>';
+        }
+
+        function renderIssuesGrid(scopedIssues) {
+            const q = (document.getElementById('filter-search').value || '').trim().toLowerCase();
+            const fLine = document.getElementById('filter-line').value;
+            const fSubline = document.getElementById('filter-subline').value;
+            const fPrio = document.getElementById('filter-priority').value;
+            const fSort = document.getElementById('filter-sort').value;
+
+            let list = scopedIssues.filter(function (item) {
+                if (activeStatusFilter !== 'ALL' && item.status !== activeStatusFilter) return false;
+                if (fLine !== 'ALL' && item.line !== fLine) return false;
+                if (fSubline !== 'ALL' && item.subline !== fSubline) return false;
+                if (fPrio !== 'ALL' && item.priority !== fPrio) return false;
+                if (q) {
+                    const hay = [
+                        item.line, item.subline, item.machine, item.alarm, item.category,
+                        item.symptom, item.actionPlan, item.sparepart, item.detailActivity, item.pic
+                    ].join(' ').toLowerCase();
+                    if (hay.indexOf(q) === -1) return false;
+                }
+                return true;
+            });
+
+            const prioRank = { Critical: 4, High: 3, Medium: 2, Low: 1 };
+            list.sort(function (a, b) {
+                if (fSort === 'oldest') return (a.createdAt || 0) - (b.createdAt || 0);
+                if (fSort === 'priority') return (prioRank[b.priority] || 0) - (prioRank[a.priority] || 0);
+                if (fSort === 'downtime') {
+                    return computeDurationMinutes(b.startTime, b.endTime, b.downtime) -
+                           computeDurationMinutes(a.startTime, a.endTime, a.downtime);
+                }
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+
+            document.getElementById('badge-issues-visible').textContent = list.length;
+            const grid = document.getElementById('issues-grid');
+
+            if (list.length === 0) {
+                grid.innerHTML = '<div class="card span-full text-center" style="padding:30px; border-style:dashed;">' +
+                    '<div style="font-size:13px; font-weight:800; color:var(--text-main);">Tidak ada data problem mesin pada filter ini</div>' +
+                    '<div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Klik <strong>+ Problem Baru</strong> untuk menambahkan laporan baru.</div>' +
+                    '</div>';
+                return;
+            }
+
+            grid.innerHTML = list.map(function (item) {
+                const isClosed = item.status === 'Terselesaikan';
+                const borderCls = isClosed ? 'is-closed' : ('p-' + String(item.priority || 'medium').toLowerCase());
+                const prioCls = 'prio-' + String(item.priority || 'medium').toLowerCase();
+                const dur = computeDurationMinutes(item.startTime, item.endTime, item.downtime);
+                const logsCount = Array.isArray(item.logs) ? item.logs.length : 0;
+
+                return '<article class="issue-card ' + borderCls + '">' +
+                    '<div>' +
+                        '<div class="flex items-start justify-between gap-2" style="margin-bottom:6px;">' +
+                            '<div>' +
+                                '<div style="font-size:10px; font-weight:800; text-transform:uppercase; color:#4f46e5;">' + escapeHTML(item.line) + ' &bull; ' + escapeHTML(item.subline) + '</div>' +
+                                '<h3 style="margin:2px 0 0; font-size:14px; font-weight:800; color:var(--text-main);">' +
+                                    escapeHTML(item.machine) +
+                                    (item.alarm ? ' <span style="font-size:11px; color:#e11d48;">[' + escapeHTML(item.alarm) + ']</span>' : '') +
+                                '</h3>' +
+                            '</div>' +
+                            getStatusBadgeHTML(item.status) +
+                        '</div>' +
+
+                        '<div class="flex flex-wrap items-center gap-2" style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">' +
+                            '<span class="' + prioCls + '">&#9679; ' + escapeHTML(item.priority) + '</span>' +
+                            '<span>&bull; ' + escapeHTML(item.category || 'General') + '</span>' +
+                            '<span>&bull; &#128337; ' + escapeHTML(item.startTime || '--:--') + (item.endTime ? ' - ' + escapeHTML(item.endTime) : '') + '</span>' +
+                            (dur > 0 ? '<span style="color:#e11d48; font-weight:800;">&bull; ' + dur + ' mnt</span>' : '') +
+                        '</div>' +
+
+                        '<div style="background-color:var(--bg-muted); border:1px solid var(--border-color); border-radius:10px; padding:8px 10px; margin-bottom:8px;">' +
+                            '<div style="font-size:10px; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Problem / Symptom</div>' +
+                            '<div class="whitespace-pre-line" style="font-size:12px; font-weight:600; color:var(--text-main); margin-top:2px;">' + escapeHTML(item.symptom) + '</div>' +
+                            (item.actionPlan ? '<div style="font-size:11px; color:var(--text-body); margin-top:6px; padding-top:6px; border-top:1px dashed var(--border-strong);"><strong>Action:</strong> <span class="whitespace-pre-line">' + escapeHTML(item.actionPlan) + '</span></div>' : '') +
+                            (item.sparepart ? '<div style="font-size:11px; color:#047857; font-weight:700; margin-top:4px;">Sparepart: ' + escapeHTML(item.sparepart) + '</div>' : '') +
+                            (item.detailActivity ? '<div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Detail: ' + escapeHTML(item.detailActivity) + '</div>' : '') +
+                        '</div>' +
+
+                        (item.photo ? '<img src="' + item.photo + '" onclick="openLightbox(\'' + item.photo.replace(/'/g, "\\'") + '\')" style="width:100%; height:112px; object-fit:cover; border-radius:10px; border:1px solid var(--border-color); margin-bottom:8px; cursor:zoom-in;" alt="Foto Problem">' : '') +
+
+                        '<div class="flex items-center justify-between" style="font-size:11px; color:var(--text-muted);">' +
+                            '<span>PIC: <strong style="color:var(--text-main);">' + escapeHTML(item.pic || '-') + '</strong></span>' +
+                            '<span>' + escapeHTML(item.date || '') + '</span>' +
+                        '</div>' +
+                    '</div>' +
+
+                    '<div style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border-color);" class="stack-sm">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                            '<span style="font-size:10px; font-weight:800; color:var(--text-muted);">Quick Status:</span>' +
+                            '<select onchange="quickUpdateIssueStatus(\'' + item.id + '\', this.value)" style="width:auto; padding:4px 8px; font-size:11px; font-weight:700;">' +
+                                ['Reported', 'Diagnosing', 'In Progress', 'Waiting Part', 'Waiting Time', 'Terselesaikan'].map(function (st) {
+                                    return '<option value="' + st + '"' + (item.status === st ? ' selected' : '') + '>' + st + '</option>';
+                                }).join('') +
+                            '</select>' +
+                        '</div>' +
+                        '<div class="flex flex-wrap items-center gap-1-5">' +
+                            '<button type="button" onclick="openUpdateLogModal(\'' + item.id + '\')" class="btn btn-sm btn-outline-indigo flex-1">Update &amp; Log (' + logsCount + ')</button>' +
+                            '<button type="button" onclick="openEditIssueModal(\'' + item.id + '\')" class="btn btn-sm btn-soft-amber">Edit</button>' +
+                            '<button type="button" onclick="shareSingleIssueToWhatsApp(\'' + item.id + '\')" class="btn btn-sm btn-success" title="Share WA">WA</button>' +
+                            '<button type="button" onclick="deleteIssueById(\'' + item.id + '\')" class="btn btn-sm btn-soft-rose" title="Hapus">&#128465;</button>' +
+                        '</div>' +
+                    '</div>' +
+                '</article>';
+            }).join('');
+        }
+
+        function renderActivitiesGrid() {
+            const scoped = filterRecordsByHistory(activities, false);
+            document.getElementById('badge-activities-visible').textContent = scoped.length;
+            const grid = document.getElementById('activities-grid');
+
+            if (scoped.length === 0) {
+                grid.innerHTML = '<div class="span-full text-center" style="background-color:var(--bg-muted); border:1px dashed var(--border-strong); border-radius:14px; padding:24px; font-size:12px; color:var(--text-muted);">Belum ada Activity Tambahan pada periode ini.</div>';
+                return;
+            }
+
+            grid.innerHTML = scoped.map(function (act) {
+                const detCount = Array.isArray(act.details) ? act.details.length : 0;
+                const timeRange = (act.startTime || act.endTime) ? (act.startTime || '--:--') + ' - ' + (act.endTime || 'Selesai') : '';
+                return '<div class="extra-card">' +
+                    '<div>' +
+                        '<div class="flex items-start justify-between gap-2" style="margin-bottom:6px;">' +
+                            '<span class="badge badge-progress">' + escapeHTML(act.type) + '</span>' +
+                            getStatusBadgeHTML(act.status) +
+                        '</div>' +
+                        '<h3 style="margin:0; font-size:13px; font-weight:800; color:var(--text-main);">' + escapeHTML(act.target) + '</h3>' +
+                        '<div style="font-size:11px; font-weight:700; color:#4f46e5; margin-top:2px;">' + escapeHTML(act.line) + ' - ' + escapeHTML(act.subline) + '</div>' +
+                        (act.problemFinding ? '<div style="font-size:11px; color:#be123c; font-weight:700; margin-top:5px;">Problem: ' + escapeHTML(act.problemFinding) + '</div>' : '') +
+                        '<div style="font-size:12px; font-weight:600; color:var(--text-main); margin-top:6px;">' + escapeHTML(act.summary) + '</div>' +
+                        (act.detail ? '<div class="whitespace-pre-line" style="font-size:11px; color:var(--text-muted); margin-top:4px;">' + escapeHTML(act.detail) + '</div>' : '') +
+                        '<div style="font-size:11px; color:var(--text-muted); margin-top:8px;">PIC: <strong>' + escapeHTML(act.pic || '-') + '</strong>' + (timeRange ? ' &bull; ' + escapeHTML(timeRange) : '') + '</div>' +
+                    '</div>' +
+                    '<div class="flex flex-wrap items-center gap-1-5" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border-color);">' +
+                        '<button type="button" onclick="openUpdateActivityDetailModal(\'' + act.id + '\')" class="btn btn-sm btn-outline-indigo flex-1">Detail Activity (' + detCount + ')</button>' +
+                        '<button type="button" onclick="openEditActivityModal(\'' + act.id + '\')" class="btn btn-sm btn-soft-amber">Edit</button>' +
+                        '<button type="button" onclick="deleteActivityById(\'' + act.id + '\')" class="btn btn-sm btn-soft-rose">&#128465;</button>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        /* =====================================================================
+           5. PROBLEM CRUD & LOG HISTORY EDITING
+           ===================================================================== */
+        function openNewIssueModal() {
+            document.getElementById('form-new-issue').reset();
+            document.getElementById('new-issue-date').value = getTodayYMD();
+            document.getElementById('new-issue-start').value = getNowHHMM();
+            populateSublineSelect('new-issue-line', 'new-issue-subline');
+            clearPhotoState('new-issue');
+            openModal('modal-new-issue');
+        }
+
+        function submitNewIssue(e) {
+            e.preventDefault();
+            const now = Date.now();
+            const status = document.getElementById('new-issue-status').value;
+            const startTime = document.getElementById('new-issue-start').value;
+            const endTime = document.getElementById('new-issue-end').value || (status === 'Terselesaikan' ? getNowHHMM() : '');
+            const pic = document.getElementById('new-issue-pic').value.trim();
+            const actionPlan = document.getElementById('new-issue-action').value.trim();
+            const detailActivity = document.getElementById('new-issue-detail').value.trim();
+            const sparepart = document.getElementById('new-issue-sparepart').value.trim();
+
+            const issue = {
+                id: 'PRB-' + now + '-' + Math.floor(Math.random() * 1000),
+                date: document.getElementById('new-issue-date').value || getTodayYMD(now),
+                line: document.getElementById('new-issue-line').value,
+                subline: document.getElementById('new-issue-subline').value,
+                machine: document.getElementById('new-issue-machine').value.trim(),
+                category: document.getElementById('new-issue-category').value,
+                priority: document.getElementById('new-issue-priority').value,
+                alarm: document.getElementById('new-issue-alarm').value.trim(),
+                symptom: document.getElementById('new-issue-symptom').value.trim(),
+                actionPlan: actionPlan,
+                sparepart: sparepart,
+                detailActivity: detailActivity,
+                photo: photoBuffers['new-issue'],
+                pic: pic,
+                startTime: startTime,
+                endTime: endTime,
+                downtime: computeDurationMinutes(startTime, endTime, 0),
+                status: status,
+                createdAt: now,
+                updatedAt: now,
+                logs: [
+                    {
+                        status: status,
+                        pic: pic,
+                        startTime: startTime,
+                        endTime: endTime,
+                        sparepart: sparepart,
+                        actionSummary: actionPlan,
+                        note: detailActivity || actionPlan,
+                        photo: photoBuffers['new-issue'],
+                        timestamp: formatFullTimestamp(now)
+                    }
+                ]
+            };
+
+            issues.unshift(issue);
+            persistIssues();
+            renderAll();
+            closeModal('modal-new-issue');
+            showToast('Laporan problem mesin berhasil disimpan!');
+        }
+
+        function openEditIssueModal(id) {
+            const item = issues.find(function (i) { return i.id === id; });
+            if (!item) return;
+
+            document.getElementById('edit-issue-id').value = item.id;
+            document.getElementById('edit-issue-date').value = item.date || getTodayYMD(item.createdAt);
+            document.getElementById('edit-issue-line').value = item.line || Object.keys(LINE_SUBLINES)[0];
+            populateSublineSelect('edit-issue-line', 'edit-issue-subline', item.subline);
+            document.getElementById('edit-issue-machine').value = item.machine || '';
+            document.getElementById('edit-issue-category').value = item.category || 'Mechanical';
+            document.getElementById('edit-issue-priority').value = item.priority || 'Medium';
+            document.getElementById('edit-issue-alarm').value = item.alarm || '';
+            document.getElementById('edit-issue-pic').value = item.pic || '';
+            document.getElementById('edit-issue-status').value = item.status || 'In Progress';
+            document.getElementById('edit-issue-start').value = item.startTime || '';
+            document.getElementById('edit-issue-end').value = item.endTime || '';
+            document.getElementById('edit-issue-downtime').value = computeDurationMinutes(item.startTime, item.endTime, item.downtime);
+            document.getElementById('edit-issue-symptom').value = item.symptom || '';
+            document.getElementById('edit-issue-action').value = item.actionPlan || '';
+            document.getElementById('edit-issue-sparepart').value = item.sparepart || '';
+            document.getElementById('edit-issue-detail').value = item.detailActivity || '';
+
+            setPhotoPreviewState('edit-issue', item.photo || null);
+            openModal('modal-edit-issue');
+        }
+
+        function submitEditIssue(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-issue-id').value;
+            const item = issues.find(function (i) { return i.id === id; });
+            if (!item) return;
+
+            const status = document.getElementById('edit-issue-status').value;
+            const startTime = document.getElementById('edit-issue-start').value;
+            const endTime = document.getElementById('edit-issue-end').value;
+            const pic = document.getElementById('edit-issue-pic').value.trim();
+            const actionPlan = document.getElementById('edit-issue-action').value.trim();
+            const sparepart = document.getElementById('edit-issue-sparepart').value.trim();
+            const detailActivity = document.getElementById('edit-issue-detail').value.trim();
+
+            item.date = document.getElementById('edit-issue-date').value;
+            item.line = document.getElementById('edit-issue-line').value;
+            item.subline = document.getElementById('edit-issue-subline').value;
+            item.machine = document.getElementById('edit-issue-machine').value.trim();
+            item.category = document.getElementById('edit-issue-category').value;
+            item.priority = document.getElementById('edit-issue-priority').value;
+            item.alarm = document.getElementById('edit-issue-alarm').value.trim();
+            item.pic = pic;
+            item.status = status;
+            item.startTime = startTime;
+            item.endTime = endTime;
+            item.downtime = Number(document.getElementById('edit-issue-downtime').value) || computeDurationMinutes(startTime, endTime, 0);
+            item.symptom = document.getElementById('edit-issue-symptom').value.trim();
+            item.actionPlan = actionPlan;
+            item.sparepart = sparepart;
+            item.detailActivity = detailActivity;
+            item.photo = photoBuffers['edit-issue'];
+            item.updatedAt = Date.now();
+
+            if (Array.isArray(item.logs) && item.logs.length > 0) {
+                item.logs[0].status = status;
+                item.logs[0].pic = pic;
+                item.logs[0].startTime = startTime;
+                item.logs[0].endTime = endTime;
+                item.logs[0].sparepart = sparepart;
+                item.logs[0].actionSummary = actionPlan;
+                if (detailActivity) item.logs[0].note = detailActivity;
+                item.logs[0].photo = photoBuffers['edit-issue'];
+            }
+
+            persistIssues();
+            renderAll();
+            closeModal('modal-edit-issue');
+            showToast('Perubahan problem mesin berhasil disimpan!');
+        }
+
+        function quickUpdateIssueStatus(id, newStatus) {
+            const item = issues.find(function (i) { return i.id === id; });
+            if (!item) return;
+            const now = Date.now();
+            item.status = newStatus;
+            if (newStatus === 'Terselesaikan' && !item.endTime) {
+                item.endTime = getNowHHMM();
+            }
+            item.downtime = computeDurationMinutes(item.startTime, item.endTime, item.downtime);
+            item.updatedAt = now;
+
+            if (!Array.isArray(item.logs)) item.logs = [];
+            item.logs.unshift({
+                status: newStatus,
+                pic: item.pic || '-',
+                startTime: item.startTime || getNowHHMM(),
+                endTime: item.endTime || '',
+                sparepart: item.sparepart || '',
+                actionSummary: item.actionPlan || '',
+                note: 'Status diperbarui menjadi ' + newStatus,
+                photo: null,
+                timestamp: formatFullTimestamp(now)
+            });
+
+            persistIssues();
+            renderAll();
+            showToast('Status ' + item.machine + ' diubah ke ' + newStatus);
+        }
+
+        function deleteIssueById(id) {
+            issues = issues.filter(function (i) { return i.id !== id; });
+            persistIssues();
+            renderAll();
+            showToast('Laporan problem dihapus.');
+        }
+
+        /* --- Update Progress & Riwayat Aktivitas Mesin Modal --- */
+        function openUpdateLogModal(issueId) {
+            activeLogIssueId = issueId;
+            const item = issues.find(function (i) { return i.id === issueId; });
+            if (!item) return;
+
+            cancelEditSingleLog();
+            document.getElementById('update-log-title').textContent = '[' + item.line + ' - ' + item.subline + '] ' + item.machine;
+            document.getElementById('update-log-subtitle').textContent = item.symptom;
+            document.getElementById('log-new-status').value = item.status || 'In Progress';
+            document.getElementById('log-new-pic').value = item.pic || '';
+            document.getElementById('log-new-start').value = getNowHHMM();
+            document.getElementById('log-new-end').value = '';
+            document.getElementById('log-new-sparepart').value = item.sparepart || '';
+            document.getElementById('log-new-action').value = '';
+            document.getElementById('log-new-note').value = '';
+            clearPhotoState('new-log');
+
+            renderIssueLogsList(item);
+            openModal('modal-update-log');
+        }
+
+        function submitNewProgressLog(e) {
+            e.preventDefault();
+            const item = issues.find(function (i) { return i.id === activeLogIssueId; });
+            if (!item) return;
+
+            const now = Date.now();
+            const status = document.getElementById('log-new-status').value;
+            const pic = document.getElementById('log-new-pic').value.trim();
+            const startTime = document.getElementById('log-new-start').value;
+            const endTime = document.getElementById('log-new-end').value || (status === 'Terselesaikan' ? getNowHHMM() : '');
+            const sparepart = document.getElementById('log-new-sparepart').value.trim();
+            const actionSummary = document.getElementById('log-new-action').value.trim();
+            const note = document.getElementById('log-new-note').value.trim();
+
+            if (!Array.isArray(item.logs)) item.logs = [];
+            item.logs.unshift({
+                status: status,
+                pic: pic,
+                startTime: startTime,
+                endTime: endTime,
+                sparepart: sparepart,
+                actionSummary: actionSummary,
+                note: note,
+                photo: photoBuffers['new-log'],
+                timestamp: formatFullTimestamp(now)
+            });
+
+            item.status = status;
+            item.pic = pic;
+            if (actionSummary) item.actionPlan = actionSummary;
+            if (note) item.detailActivity = note;
+            if (sparepart) item.sparepart = sparepart;
+            if (endTime) item.endTime = endTime;
+            item.downtime = computeDurationMinutes(item.startTime, item.endTime, item.downtime);
+            if (photoBuffers['new-log']) item.photo = photoBuffers['new-log'];
+            item.updatedAt = now;
+
+            persistIssues();
+            renderAll();
+            renderIssueLogsList(item);
+
+            document.getElementById('log-new-action').value = '';
+            document.getElementById('log-new-note').value = '';
+            clearPhotoState('new-log');
+            showToast('Update progres tersimpan!');
+        }
+
+        function renderIssueLogsList(item) {
+            const container = document.getElementById('issue-logs-list');
+            const logs = Array.isArray(item.logs) ? item.logs : [];
+            if (logs.length === 0) {
+                container.innerHTML = '<div class="text-center" style="padding:14px; font-size:12px; color:var(--text-muted);">Belum ada riwayat log.</div>';
+                return;
+            }
+
+            container.innerHTML = logs.map(function (log, idx) {
+                const timeText = (log.startTime || log.endTime) ? (log.startTime || '--:--') + ' - ' + (log.endTime || 'Berjalan') : '';
+                return '<div style="background-color:var(--bg-muted); border:1px solid var(--border-color); border-radius:12px; padding:10px 12px;">' +
+                    '<div class="flex items-start justify-between gap-2" style="margin-bottom:6px;">' +
+                        '<div class="flex flex-wrap items-center gap-1-5">' +
+                            getStatusBadgeHTML(log.status || item.status) +
+                            '<span style="font-size:11px; font-weight:700; color:var(--text-main);">PIC: ' + escapeHTML(log.pic || '-') + '</span>' +
+                            (timeText ? '<span class="badge" style="background-color:var(--bg-surface); color:var(--text-body); border:1px solid var(--border-color);">' + escapeHTML(timeText) + '</span>' : '') +
+                        '</div>' +
+                        '<div class="flex items-center gap-1 shrink-0">' +
+                            '<button type="button" onclick="startEditSingleLog(' + idx + ')" class="btn btn-sm btn-soft-amber">Edit</button>' +
+                            (logs.length > 1 ? '<button type="button" onclick="deleteSingleLog(' + idx + ')" class="btn btn-sm btn-soft-rose">&#128465;</button>' : '') +
+                        '</div>' +
+                    '</div>' +
+                    (log.actionSummary ? '<div style="font-size:12px; font-weight:700; color:var(--text-main);">Action: ' + escapeHTML(log.actionSummary) + '</div>' : '') +
+                    '<div class="whitespace-pre-line" style="font-size:12px; color:var(--text-body); margin-top:2px;">' + escapeHTML(log.note || '-') + '</div>' +
+                    (log.sparepart ? '<div style="font-size:11px; color:#047857; font-weight:700; margin-top:4px;">Sparepart: ' + escapeHTML(log.sparepart) + '</div>' : '') +
+                    (log.photo ? '<img src="' + log.photo + '" onclick="openLightbox(\'' + log.photo.replace(/'/g, "\\'") + '\')" style="margin-top:8px; max-height:100px; border-radius:8px; border:1px solid var(--border-color); cursor:zoom-in;" alt="Foto Log">' : '') +
+                    '<div style="font-size:10px; color:var(--text-muted); text-align:right; margin-top:4px;">' + escapeHTML(log.timestamp || '') + '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        function startEditSingleLog(idx) {
+            const item = issues.find(function (i) { return i.id === activeLogIssueId; });
+            if (!item || !item.logs || !item.logs[idx]) return;
+            const log = item.logs[idx];
+
+            document.getElementById('edit-log-index').value = idx;
+            document.getElementById('edit-log-status').value = log.status || item.status || 'In Progress';
+            document.getElementById('edit-log-pic').value = log.pic || '';
+            document.getElementById('edit-log-start').value = log.startTime || '';
+            document.getElementById('edit-log-end').value = log.endTime || '';
+            document.getElementById('edit-log-sparepart').value = log.sparepart || '';
+            document.getElementById('edit-log-action').value = log.actionSummary || '';
+            document.getElementById('edit-log-note').value = log.note || '';
+
+            setPhotoPreviewState('edit-log', log.photo || null);
+            const box = document.getElementById('edit-single-log-box');
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function cancelEditSingleLog() {
+            document.getElementById('edit-single-log-box').classList.add('hidden');
+            clearPhotoState('edit-log');
+        }
+
+        function saveEditedSingleLog() {
+            const item = issues.find(function (i) { return i.id === activeLogIssueId; });
+            if (!item || !Array.isArray(item.logs)) return;
+            const idx = parseInt(document.getElementById('edit-log-index').value, 10);
+            if (isNaN(idx) || !item.logs[idx]) return;
+
+            const status = document.getElementById('edit-log-status').value;
+            const pic = document.getElementById('edit-log-pic').value.trim();
+            const startTime = document.getElementById('edit-log-start').value;
+            const endTime = document.getElementById('edit-log-end').value;
+            const sparepart = document.getElementById('edit-log-sparepart').value.trim();
+            const actionSummary = document.getElementById('edit-log-action').value.trim();
+            const note = document.getElementById('edit-log-note').value.trim();
+
+            if (!note) {
+                showToast('Catatan detail tidak boleh kosong.');
+                return;
+            }
+
+            item.logs[idx] = Object.assign({}, item.logs[idx], {
+                status: status,
+                pic: pic,
+                startTime: startTime,
+                endTime: endTime,
+                sparepart: sparepart,
+                actionSummary: actionSummary,
+                note: note,
+                photo: photoBuffers['edit-log']
+            });
+
+            // Sync log terbaru (index 0) kembali ke kartu utama
+            if (idx === 0) {
+                item.status = status;
+                if (pic) item.pic = pic;
+                if (startTime) item.startTime = startTime;
+                if (endTime) item.endTime = endTime;
+                if (sparepart) item.sparepart = sparepart;
+                if (actionSummary) item.actionPlan = actionSummary;
+                item.detailActivity = note;
+                item.photo = photoBuffers['edit-log'];
+                item.downtime = computeDurationMinutes(item.startTime, item.endTime, item.downtime);
+            }
+            item.updatedAt = Date.now();
+
+            persistIssues();
+            renderAll();
+            renderIssueLogsList(item);
+            cancelEditSingleLog();
+            showToast('Riwayat aktivitas berhasil diperbarui!');
+        }
+
+        function deleteSingleLog(idx) {
+            const item = issues.find(function (i) { return i.id === activeLogIssueId; });
+            if (!item || !Array.isArray(item.logs) || item.logs.length <= 1) return;
+            item.logs.splice(idx, 1);
+            const latest = item.logs[0];
+            if (latest) {
+                item.status = latest.status || item.status;
+                item.pic = latest.pic || item.pic;
+                if (latest.actionSummary) item.actionPlan = latest.actionSummary;
+                if (latest.note) item.detailActivity = latest.note;
+                if (latest.sparepart) item.sparepart = latest.sparepart;
+            }
+            item.updatedAt = Date.now();
+            persistIssues();
+            renderAll();
+            renderIssueLogsList(item);
+            showToast('Log dihapus.');
+        }
+
+        /* =====================================================================
+           6. ACTIVITY TAMBAHAN CRUD & DETAIL HISTORY EDITING
+           ===================================================================== */
+        function openNewActivityModal() {
+            document.getElementById('form-new-activity').reset();
+            document.getElementById('new-act-date').value = getTodayYMD();
+            document.getElementById('new-act-start').value = getNowHHMM();
+            populateSublineSelect('new-act-line', 'new-act-subline');
+            onNewActivityTypeChange();
+            openModal('modal-new-activity');
+        }
+
+        function onNewActivityTypeChange() {
+            const typeVal = document.getElementById('new-act-type').value;
+            const box = document.getElementById('daily-check-finding-box');
+            if (typeVal === 'Daily check machine') {
+                box.classList.remove('hidden');
+                onDailyFindingInput();
+            } else {
+                box.classList.add('hidden');
+            }
+        }
+
+        function onDailyFindingInput() {
+            const val = (document.getElementById('new-act-finding').value || '').trim();
+            const row = document.getElementById('auto-register-problem-row');
+            if (val.length > 0) {
+                row.classList.remove('hidden');
+                row.classList.add('flex');
+            } else {
+                row.classList.add('hidden');
+                row.classList.remove('flex');
+            }
+        }
+
+        function submitNewActivity(e) {
+            e.preventDefault();
+            const now = Date.now();
+            const dateVal = document.getElementById('new-act-date').value || getTodayYMD(now);
+            const typeVal = document.getElementById('new-act-type').value;
+            const lineVal = document.getElementById('new-act-line').value;
+            const sublineVal = document.getElementById('new-act-subline').value;
+            const targetVal = document.getElementById('new-act-target').value.trim();
+            const findingVal = typeVal === 'Daily check machine' ? document.getElementById('new-act-finding').value.trim() : '';
+            const summaryVal = document.getElementById('new-act-summary').value.trim();
+            const detailVal = document.getElementById('new-act-detail').value.trim();
+            const picVal = document.getElementById('new-act-pic').value.trim();
+            const statusVal = document.getElementById('new-act-status').value;
+            const startVal = document.getElementById('new-act-start').value;
+            const endVal = document.getElementById('new-act-end').value;
+
+            const act = {
+                id: 'ACT-' + now + '-' + Math.floor(Math.random() * 1000),
+                date: dateVal,
+                type: typeVal,
+                line: lineVal,
+                subline: sublineVal,
+                target: targetVal,
+                problemFinding: findingVal,
+                summary: summaryVal,
+                detail: detailVal,
+                pic: picVal,
+                status: statusVal,
+                startTime: startVal,
+                endTime: endVal,
+                createdAt: now,
+                updatedAt: now,
+                details: [
+                    {
+                        status: statusVal,
+                        pic: picVal,
+                        startTime: startVal,
+                        endTime: endVal,
+                        note: detailVal || summaryVal,
+                        timestamp: formatFullTimestamp(now)
+                    }
+                ]
+            };
+
+            activities.unshift(act);
+            persistActivities();
+
+            // Jika Daily check machine ada temuan problem & dicentang otomatis
+            if (typeVal === 'Daily check machine' && findingVal && document.getElementById('chk-auto-register-problem').checked) {
+                const autoIssue = {
+                    id: 'PRB-' + (now + 1) + '-' + Math.floor(Math.random() * 1000),
+                    date: dateVal,
+                    line: lineVal,
+                    subline: sublineVal,
+                    machine: targetVal,
+                    category: 'Sensor / Jig / Clamp',
+                    priority: 'Medium',
+                    alarm: '',
+                    symptom: findingVal,
+                    actionPlan: summaryVal,
+                    sparepart: '',
+                    detailActivity: detailVal,
+                    photo: null,
+                    pic: picVal,
+                    startTime: startVal || getNowHHMM(),
+                    endTime: '',
+                    downtime: 0,
+                    status: 'Reported',
+                    createdAt: now + 1,
+                    updatedAt: now + 1,
+                    logs: [
+                        {
+                            status: 'Reported',
+                            pic: picVal,
+                            startTime: startVal || getNowHHMM(),
+                            endTime: '',
+                            sparepart: '',
+                            actionSummary: summaryVal,
+                            note: detailVal || findingVal,
+                            photo: null,
+                            timestamp: formatFullTimestamp(now)
+                        }
+                    ]
+                };
+                issues.unshift(autoIssue);
+                persistIssues();
+            }
+
+            renderAll();
+            closeModal('modal-new-activity');
+            showToast('Activity tambahan berhasil disimpan!');
+        }
+
+        function openEditActivityModal(id) {
+            const act = activities.find(function (a) { return a.id === id; });
+            if (!act) return;
+
+            document.getElementById('edit-act-id').value = act.id;
+            document.getElementById('edit-act-date').value = act.date || getTodayYMD(act.createdAt);
+            document.getElementById('edit-act-type').value = act.type || 'Preventive Maintenance (PM)';
+            document.getElementById('edit-act-line').value = act.line || Object.keys(LINE_SUBLINES)[0];
+            populateSublineSelect('edit-act-line', 'edit-act-subline', act.subline);
+            document.getElementById('edit-act-target').value = act.target || '';
+            document.getElementById('edit-act-finding').value = act.problemFinding || '';
+            document.getElementById('edit-act-summary').value = act.summary || '';
+            document.getElementById('edit-act-detail').value = act.detail || '';
+            document.getElementById('edit-act-pic').value = act.pic || '';
+            document.getElementById('edit-act-status').value = act.status || 'Selesai';
+            document.getElementById('edit-act-start').value = act.startTime || '';
+            document.getElementById('edit-act-end').value = act.endTime || '';
+
+            openModal('modal-edit-activity');
+        }
+
+        function submitEditActivity(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-act-id').value;
+            const act = activities.find(function (a) { return a.id === id; });
+            if (!act) return;
+
+            const statusVal = document.getElementById('edit-act-status').value;
+            const picVal = document.getElementById('edit-act-pic').value.trim();
+            const startVal = document.getElementById('edit-act-start').value;
+            const endVal = document.getElementById('edit-act-end').value;
+            const detailVal = document.getElementById('edit-act-detail').value.trim();
+
+            act.date = document.getElementById('edit-act-date').value;
+            act.type = document.getElementById('edit-act-type').value;
+            act.line = document.getElementById('edit-act-line').value;
+            act.subline = document.getElementById('edit-act-subline').value;
+            act.target = document.getElementById('edit-act-target').value.trim();
+            act.problemFinding = document.getElementById('edit-act-finding').value.trim();
+            act.summary = document.getElementById('edit-act-summary').value.trim();
+            act.detail = detailVal;
+            act.pic = picVal;
+            act.status = statusVal;
+            act.startTime = startVal;
+            act.endTime = endVal;
+            act.updatedAt = Date.now();
+
+            if (Array.isArray(act.details) && act.details.length > 0) {
+                act.details[0].status = statusVal;
+                act.details[0].pic = picVal;
+                act.details[0].startTime = startVal;
+                act.details[0].endTime = endVal;
+                if (detailVal) act.details[0].note = detailVal;
+            }
+
+            persistActivities();
+            renderAll();
+            closeModal('modal-edit-activity');
+            showToast('Perubahan activity tambahan disimpan!');
+        }
+
+        function deleteActivityById(id) {
+            activities = activities.filter(function (a) { return a.id !== id; });
+            persistActivities();
+            renderAll();
+            showToast('Activity tambahan dihapus.');
+        }
+
+        /* --- Riwayat Detail Activity Modal --- */
+        function openUpdateActivityDetailModal(actId) {
+            activeDetailActivityId = actId;
+            const act = activities.find(function (a) { return a.id === actId; });
+            if (!act) return;
+
+            cancelEditSingleActDetail();
+            document.getElementById('update-act-title').textContent = act.target;
+            document.getElementById('update-act-subtitle').textContent = act.type + ' • ' + act.line + ' - ' + act.subline;
+            document.getElementById('act-det-status').value = act.status || 'Selesai';
+            document.getElementById('act-det-pic').value = act.pic || '';
+            document.getElementById('act-det-start').value = getNowHHMM();
+            document.getElementById('act-det-end').value = '';
+            document.getElementById('act-det-note').value = '';
+
+            renderActivityDetailsList(act);
+            openModal('modal-update-activity');
+        }
+
+        function submitNewActivityDetail(e) {
+            e.preventDefault();
+            const act = activities.find(function (a) { return a.id === activeDetailActivityId; });
+            if (!act) return;
+
+            const now = Date.now();
+            const status = document.getElementById('act-det-status').value;
+            const pic = document.getElementById('act-det-pic').value.trim();
+            const start = document.getElementById('act-det-start').value;
+            const end = document.getElementById('act-det-end').value;
+            const note = document.getElementById('act-det-note').value.trim();
+
+            if (!Array.isArray(act.details)) act.details = [];
+            act.details.unshift({
+                status: status,
+                pic: pic,
+                startTime: start,
+                endTime: end,
+                note: note,
+                timestamp: formatFullTimestamp(now)
+            });
+
+            act.status = status;
+            act.pic = pic;
+            act.detail = note;
+            if (end) act.endTime = end;
+            act.updatedAt = now;
+
+            persistActivities();
+            renderAll();
+            renderActivityDetailsList(act);
+            document.getElementById('act-det-note').value = '';
+            showToast('Detail activity berhasil ditambahkan!');
+        }
+
+        function renderActivityDetailsList(act) {
+            const container = document.getElementById('activity-details-list');
+            const list = Array.isArray(act.details) ? act.details : [];
+            if (list.length === 0) {
+                container.innerHTML = '<div class="text-center" style="padding:14px; font-size:12px; color:var(--text-muted);">Belum ada riwayat detail.</div>';
+                return;
+            }
+
+            container.innerHTML = list.map(function (d, idx) {
+                const timeText = (d.startTime || d.endTime) ? (d.startTime || '--:--') + ' - ' + (d.endTime || 'Selesai') : '';
+                return '<div style="background-color:var(--bg-muted); border:1px solid var(--border-color); border-radius:12px; padding:10px 12px;">' +
+                    '<div class="flex items-start justify-between gap-2" style="margin-bottom:6px;">' +
+                        '<div class="flex flex-wrap items-center gap-1-5">' +
+                            getStatusBadgeHTML(d.status || act.status) +
+                            '<span style="font-size:11px; font-weight:700; color:var(--text-main);">PIC: ' + escapeHTML(d.pic || '-') + '</span>' +
+                            (timeText ? '<span class="badge" style="background-color:var(--bg-surface); color:var(--text-body); border:1px solid var(--border-color);">' + escapeHTML(timeText) + '</span>' : '') +
+                        '</div>' +
+                        '<div class="flex items-center gap-1 shrink-0">' +
+                            '<button type="button" onclick="startEditSingleActDetail(' + idx + ')" class="btn btn-sm btn-soft-indigo">Edit</button>' +
+                            (list.length > 1 ? '<button type="button" onclick="deleteSingleActDetail(' + idx + ')" class="btn btn-sm btn-soft-rose">&#128465;</button>' : '') +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="whitespace-pre-line" style="font-size:12px; color:var(--text-main);">' + escapeHTML(d.note || '-') + '</div>' +
+                    '<div style="font-size:10px; color:var(--text-muted); text-align:right; margin-top:4px;">' + escapeHTML(d.timestamp || '') + '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        function startEditSingleActDetail(idx) {
+            const act = activities.find(function (a) { return a.id === activeDetailActivityId; });
+            if (!act || !act.details || !act.details[idx]) return;
+            const d = act.details[idx];
+
+            document.getElementById('edit-act-det-index').value = idx;
+            document.getElementById('edit-act-det-status').value = d.status || act.status || 'Selesai';
+            document.getElementById('edit-act-det-pic').value = d.pic || '';
+            document.getElementById('edit-act-det-start').value = d.startTime || '';
+            document.getElementById('edit-act-det-end').value = d.endTime || '';
+            document.getElementById('edit-act-det-note').value = d.note || '';
+
+            const box = document.getElementById('edit-single-act-detail-box');
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function cancelEditSingleActDetail() {
+            document.getElementById('edit-single-act-detail-box').classList.add('hidden');
+        }
+
+        function saveEditedSingleActDetail() {
+            const act = activities.find(function (a) { return a.id === activeDetailActivityId; });
+            if (!act || !Array.isArray(act.details)) return;
+            const idx = parseInt(document.getElementById('edit-act-det-index').value, 10);
+            if (isNaN(idx) || !act.details[idx]) return;
+
+            const status = document.getElementById('edit-act-det-status').value;
+            const pic = document.getElementById('edit-act-det-pic').value.trim();
+            const start = document.getElementById('edit-act-det-start').value;
+            const end = document.getElementById('edit-act-det-end').value;
+            const note = document.getElementById('edit-act-det-note').value.trim();
+
+            if (!note) {
+                showToast('Catatan detail tidak boleh kosong.');
+                return;
+            }
+
+            act.details[idx] = Object.assign({}, act.details[idx], {
+                status: status,
+                pic: pic,
+                startTime: start,
+                endTime: end,
+                note: note
+            });
+
+            if (idx === 0) {
+                act.status = status;
+                if (pic) act.pic = pic;
+                if (start) act.startTime = start;
+                if (end) act.endTime = end;
+                act.detail = note;
+            }
+            act.updatedAt = Date.now();
+
+            persistActivities();
+            renderAll();
+            renderActivityDetailsList(act);
+            cancelEditSingleActDetail();
+            showToast('Riwayat detail activity diperbarui!');
+        }
+
+        function deleteSingleActDetail(idx) {
+            const act = activities.find(function (a) { return a.id === activeDetailActivityId; });
+            if (!act || !Array.isArray(act.details) || act.details.length <= 1) return;
+            act.details.splice(idx, 1);
+            const latest = act.details[0];
+            if (latest) {
+                act.status = latest.status || act.status;
+                act.pic = latest.pic || act.pic;
+                act.detail = latest.note || act.detail;
+            }
+            act.updatedAt = Date.now();
+            persistActivities();
+            renderAll();
+            renderActivityDetailsList(act);
+            showToast('Entri detail dihapus.');
+        }
+
+        /* =====================================================================
+           7. WHATSAPP REPORT GENERATOR (EXACT SPECIFIED TEMPLATE)
+           ===================================================================== */
+        function openShareReportModal() {
+            const shift = getShiftInfo();
+            if (shift.name === 'Shift 1') {
+                setShareTimePreset('07:15', '20:00');
+            } else {
+                setShareTimePreset('20:00', '07:00');
+            }
+            openModal('modal-share-report');
+        }
+
+        function setShareTimePreset(start, end) {
+            document.getElementById('share-start-time').value = start;
+            document.getElementById('share-end-time').value = end;
+            refreshShareReportPreview();
+        }
+
+        function buildIssueWhatsAppBlock(p, idx, includeLogs) {
+            const isClosed = p.status === 'Terselesaikan';
+            const icon = isClosed ? '✅' : (p.priority === 'Critical' ? '🚨' : '🔧');
+            const startStr = p.startTime || '--:--';
+            const endStr = p.endTime || (isClosed ? getNowHHMM() : 'On Going');
+            const durNum = computeDurationMinutes(p.startTime, p.endTime, p.downtime);
+            const durasiStr = durNum > 0 ? (durNum + 'menit') : (isClosed ? 'Selesai' : 'Aktif');
+            const statusText = isClosed ? 'Terselesaikan / Close' : p.status;
+            const alarmSuffix = p.alarm ? ' [' + p.alarm + ']' : '';
+
+            const lines = [
+                (idx + 1) + '. ' + icon + ' *[' + p.line + ' - ' + p.subline + '] ' + p.machine + '*' + alarmSuffix,
+                '   • Waktu: ' + startStr + ' - ' + endStr + ' | Status: *' + statusText + '* (' + (p.priority || 'Medium') + ') | Durasi: ' + durasiStr,
+                '   • Problem: ' + (p.symptom || '-'),
+                '   • Action: ' + (p.actionPlan || '-')
+            ];
+
+            if (p.sparepart) {
+                lines.push('   • Sparepart: ' + p.sparepart);
+            }
+
+            if (includeLogs && Array.isArray(p.logs) && p.logs.length > 0) {
+                p.logs.forEach(function (lg) {
+                    if (lg.note && lg.note !== p.actionPlan) {
+                        lines.push('   • Log (' + (lg.startTime || lg.timestamp || '-') + '): ' + lg.note);
+                    }
+                });
+            }
+
+            return lines.join('\n');
+        }
+
+        function buildActivityWhatsAppBlock(a, idx) {
+            const startStr = a.startTime || '--:--';
+            const endStr = a.endTime || 'Selesai';
+            const statusText = (a.status === 'Terselesaikan' || a.status === 'Selesai') ? 'Selesai' : (a.status || 'In Progress');
+            const activityDesc = a.detail ? a.detail : (a.summary || '-');
+
+            if (a.type === 'Daily check machine') {
+                const lines = [
+                    (idx + 1) + '. *[Daily check activity]*',
+                    '- ' + (a.target || (a.line + ' - ' + a.subline)),
+                    ' •   Waktu: ' + startStr + ' - ' + endStr
+                ];
+                if (a.problemFinding) {
+                    lines.push('-  Problem : ' + a.problemFinding);
+                }
+                lines.push('- Activity : ' + activityDesc);
+                lines.push(' •   Status: *' + statusText + '*');
+                return lines.join('\n');
+            }
+
+            const lines = [
+                (idx + 1) + '. *[' + a.line + ' - ' + a.subline + '] ' + a.target + '*',
+                ' •   Waktu: ' + startStr + ' - ' + endStr
+            ];
+            if (a.problemFinding) {
+                lines.push('-  Problem : ' + a.problemFinding);
+            } else if (a.summary && a.detail && a.summary !== a.detail) {
+                lines.push('-  Problem : ' + a.summary);
+            }
+            lines.push('- Activity : ' + activityDesc);
+            lines.push(' •   Status: *' + statusText + '*');
+            return lines.join('\n');
+        }
+
+        function generateWhatsAppReportText() {
+            const start = document.getElementById('share-start-time').value || '07:15';
+            const end = document.getElementById('share-end-time').value || '20:00';
+            const incResolved = document.getElementById('chk-share-resolved').checked;
+            const incDetails = document.getElementById('chk-share-details').checked;
+            const incExtra = document.getElementById('chk-share-extra').checked;
+
+            const reportDateLabel = historyMode === 'date' && selectedFilterDate
+                ? formatIndoDate(selectedFilterDate)
+                : formatIndoDate(new Date());
+
+            const scopedIssues = filterRecordsByHistory(issues, true);
+            const openIssues = scopedIssues.filter(function (i) { return i.status !== 'Terselesaikan'; });
+            const closedIssues = scopedIssues.filter(function (i) { return i.status === 'Terselesaikan'; });
+            const displayedIssues = incResolved ? openIssues.concat(closedIssues) : openIssues;
+            const scopedActivities = filterRecordsByHistory(activities, false);
+
+            const lines = [
+                '*Daily Activity MTN EAST (Shift B)*',
+                'Area: Machining Timur',
+                'Tanggal: ' + reportDateLabel,
+                'Waktu Laporan: ' + start + ' - ' + end + ' WIB',
+                'Ringkasan: ' + openIssues.length + ' Aktif | ' + closedIssues.length + ' Close/Selesai',
+                '===================================='
+            ];
+
+            if (displayedIssues.length === 0) {
+                lines.push('Tidak ada laporan problem pada periode ini.');
+            } else {
+                displayedIssues.forEach(function (p, idx) {
+                    lines.push(buildIssueWhatsAppBlock(p, idx, incDetails));
+                    if (idx < displayedIssues.length - 1) lines.push('');
+                });
+            }
+
+            if (incExtra) {
+                lines.push('');
+                lines.push('*ACTIVITY TAMBAHAN*');
+                lines.push('------------------------------------');
+                if (scopedActivities.length === 0) {
+                    lines.push('Tidak ada activity tambahan.');
+                } else {
+                    scopedActivities.forEach(function (a, idx) {
+                        lines.push(buildActivityWhatsAppBlock(a, idx));
+                        if (idx < scopedActivities.length - 1) lines.push('');
+                    });
+                }
+            }
+
+            lines.push('');
+            lines.push('');
+            lines.push('_Dikirim via Applikasi_');
+            lines.push('_©56899_');
+            return lines.join('\n');
+        }
+
+        function refreshShareReportPreview() {
+            const text = generateWhatsAppReportText();
+            document.getElementById('share-report-textarea').value = text;
+            document.getElementById('btn-wa-direct-link').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+        }
+
+        function copyShareReport() {
+            const ta = document.getElementById('share-report-textarea');
+            ta.select();
+            document.execCommand('copy');
+            showToast('Laporan WhatsApp disalin ke clipboard!');
+        }
+
+        function shareSingleIssueToWhatsApp(id) {
+            const p = issues.find(function (i) { return i.id === id; });
+            if (!p) return;
+            const isClosed = p.status === 'Terselesaikan';
+            const text = [
+                '*Daily Activity MTN EAST (Shift B)*',
+                'Area: Machining Timur',
+                'Tanggal: ' + formatIndoDate(p.date || new Date()),
+                'Waktu Laporan: ' + (p.startTime || '--:--') + ' - ' + (p.endTime || (isClosed ? getNowHHMM() : 'On Going')) + ' WIB',
+                'Ringkasan: ' + (isClosed ? 0 : 1) + ' Aktif | ' + (isClosed ? 1 : 0) + ' Close/Selesai',
+                '====================================',
+                buildIssueWhatsAppBlock(p, 0, true),
+                '',
+                '',
+                '_Dikirim via Applikasi_',
+                '_©56899_'
+            ].join('\n');
+            window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+        }
+
+        /* =====================================================================
+           8. SMART CLOUD SYNC (GOOGLE APPS SCRIPT) & JSON BACKUP/RESTORE
+           ===================================================================== */
+        function openCloudSyncModal() {
+            document.getElementById('cloud-script-url-input').value = cloudUrl;
+            openModal('modal-cloud-sync');
+        }
+
+        function saveAndSyncCloudUrl() {
+            const url = document.getElementById('cloud-script-url-input').value.trim();
+            if (!url) {
+                showToast('Masukkan URL Google Apps Script terlebih dahulu.');
+                return;
+            }
+            cloudUrl = url;
+            persistSettings();
+            syncFromCloud(false);
+        }
+
+        function disconnectCloudUrl() {
+            cloudUrl = '';
+            document.getElementById('cloud-script-url-input').value = '';
+            persistSettings();
+            updateCloudStatusUI('offline');
+            showToast('Koneksi Cloud diputuskan.');
+        }
+
+        function updateCloudStatusUI(state) {
+            const dot = document.getElementById('cloudStatusDot');
+            const label = document.getElementById('cloudStatusLabel');
+            if (state === 'connected') {
+                dot.style.background = '#10b981';
+                label.textContent = 'Cloud Aktif';
+            } else if (state === 'syncing') {
+                dot.style.background = '#f59e0b';
+                label.textContent = 'Syncing...';
+            } else if (state === 'error') {
+                dot.style.background = '#ef4444';
+                label.textContent = 'Cloud Error';
+            } else {
+                dot.style.background = '#94a3b8';
+                label.textContent = 'Sync / Backup';
+            }
+        }
+
+        function smartMergeCollections(localArr, remoteArr, historyField) {
+            const map = new Map();
+            (localArr || []).forEach(function (item) {
+                if (item && item.id) map.set(String(item.id), item);
+            });
+            (remoteArr || []).forEach(function (rItem) {
+                if (!rItem || !rItem.id) return;
+                const key = String(rItem.id);
+                const lItem = map.get(key);
+                if (!lItem) {
+                    map.set(key, rItem);
+                } else {
+                    const lUpd = Number(lItem.updatedAt || lItem.createdAt || 0);
+                    const rUpd = Number(rItem.updatedAt || rItem.createdAt || 0);
+                    const lHist = Array.isArray(lItem[historyField]) ? lItem[historyField].length : 0;
+                    const rHist = Array.isArray(rItem[historyField]) ? rItem[historyField].length : 0;
+                    if (rUpd > lUpd || (rUpd === lUpd && rHist > lHist)) {
+                        map.set(key, rItem);
+                    }
+                }
+            });
+            return Array.from(map.values()).sort(function (a, b) {
+                return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+            });
+        }
+
+        async function syncFromCloud(silent) {
+            if (!cloudUrl) return;
+            try {
+                updateCloudStatusUI('syncing');
+                const res = await fetch(cloudUrl + '?action=get&t=' + Date.now());
+                const data = await res.json();
+                if (data && Array.isArray(data.issues)) {
+                    issues = smartMergeCollections(issues, data.issues, 'logs');
+                    localStorage.setItem(STORAGE_KEY_ISSUES, JSON.stringify(issues));
+                }
+                const remoteActs = data && (Array.isArray(data.activities) ? data.activities : data.extraActivities);
+                if (Array.isArray(remoteActs)) {
+                    activities = smartMergeCollections(activities, remoteActs, 'details');
+                    localStorage.setItem(STORAGE_KEY_ACTIVITIES, JSON.stringify(activities));
+                }
+                renderAll();
+                updateCloudStatusUI('connected');
+                if (!silent) showToast('Sinkronisasi Cloud & Smart Merge berhasil!');
+            } catch (e) {
+                updateCloudStatusUI('error');
+                if (!silent) showToast('Gagal terhubung ke Google Apps Script.');
+            }
+        }
+
+        async function pushToCloud(silent) {
+            if (!cloudUrl) return;
+            try {
+                updateCloudStatusUI('syncing');
+                await fetch(cloudUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        issues: issues,
+                        activities: activities,
+                        extraActivities: activities,
+                        updatedAt: Date.now()
+                    })
+                });
+                updateCloudStatusUI('connected');
+                if (!silent) showToast('Data terkirim ke Cloud.');
+            } catch (e) {
+                updateCloudStatusUI('error');
+            }
+        }
+
+        function downloadJsonBackup() {
+            const payload = {
+                app: 'Daily Activity MTN EAST',
+                exportedAt: new Date().toISOString(),
+                issues: issues,
+                activities: activities
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Backup_Daily_Activity_MTN_EAST_' + getTodayYMD() + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File Backup JSON berhasil diunduh!');
+        }
+
+        function uploadJsonRestore(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    const impIssues = Array.isArray(parsed.issues) ? parsed.issues : [];
+                    const impActs = Array.isArray(parsed.activities) ? parsed.activities : (Array.isArray(parsed.extraActivities) ? parsed.extraActivities : []);
+                    issues = smartMergeCollections(issues, impIssues, 'logs');
+                    activities = smartMergeCollections(activities, impActs, 'details');
+                    persistIssues();
+                    persistActivities();
+                    renderAll();
+                    showToast('Restore JSON berhasil digabungkan!');
+                } catch (err) {
+                    showToast('Format file backup JSON tidak valid.');
+                }
+                input.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function copyAppsScriptSnippet() {
+            const ta = document.getElementById('apps-script-snippet');
+            ta.select();
+            document.execCommand('copy');
+            showToast('Kode Google Apps Script disalin!');
+        }
+
+        /* =====================================================================
+           9. CSV EXPORT, PHOTO HANDLING, MODALS & UTILITIES
+           ===================================================================== */
+        function exportToCSV() {
+            const rows = [
+                ['ID', 'Tanggal', 'Lini', 'Detail Jalur', 'Mesin', 'Kategori', 'Prioritas', 'Alarm', 'Status', 'Jam Mulai', 'Jam Selesai', 'Downtime (Mnt)', 'PIC', 'Problem', 'Action', 'Sparepart']
+            ];
+            issues.forEach(function (i) {
+                rows.push([
+                    i.id,
+                    i.date || getTodayYMD(i.createdAt),
+                    i.line,
+                    i.subline,
+                    i.machine,
+                    i.category || '',
+                    i.priority,
+                    i.alarm || '',
+                    i.status,
+                    i.startTime || '',
+                    i.endTime || '',
+                    computeDurationMinutes(i.startTime, i.endTime, i.downtime),
+                    i.pic || '',
+                    (i.symptom || '').replace(/\n/g, ' '),
+                    (i.actionPlan || '').replace(/\n/g, ' '),
+                    i.sparepart || ''
+                ]);
+            });
+
+            const csvContent = rows.map(function (r) {
+                return r.map(function (cell) {
+                    return '"' + String(cell).replace(/"/g, '""') + '"';
+                }).join(',');
+            }).join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Daily_Activity_MTN_EAST_' + getTodayYMD() + '.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Export CSV berhasil diunduh!');
+        }
+
+        function handlePhotoUpload(input, targetKey) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                const img = new Image();
+                img.onload = function () {
+                    const maxW = 820;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxW) {
+                        h = Math.round((h * maxW) / w);
+                        w = maxW;
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.72);
+                    setPhotoPreviewState(targetKey, compressed);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            input.value = '';
+        }
+
+        function setPhotoPreviewState(targetKey, dataUrl) {
+            photoBuffers[targetKey] = dataUrl || null;
+            const prev = document.getElementById('preview-' + targetKey + '-photo');
+            const clr = document.getElementById('btn-clear-' + targetKey + '-photo');
+            if (!prev || !clr) return;
+            if (dataUrl) {
+                prev.src = dataUrl;
+                prev.classList.remove('hidden');
+                clr.classList.remove('hidden');
+            } else {
+                prev.src = '';
+                prev.classList.add('hidden');
+                clr.classList.add('hidden');
+            }
+        }
+
+        function clearPhotoState(targetKey) {
+            setPhotoPreviewState(targetKey, null);
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            openModal('modal-lightbox');
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('open');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('open');
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                icon.innerHTML = '&#9790;';
+            } else {
+                html.classList.add('dark');
+                icon.innerHTML = '&#9728;';
+            }
+            persistSettings();
+        }
+
+        function getTodayYMD(ts) {
+            const d = ts ? new Date(ts) : new Date();
+            return d.getFullYear() + '-' +
+                String(d.getMonth() + 1).padStart(2, '0') + '-' +
+                String(d.getDate()).padStart(2, '0');
+        }
+
+        function getNowHHMM() {
+            const d = new Date();
+            return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        }
+
+        function formatFullTimestamp(ts) {
+            const d = new Date(ts || Date.now());
+            return getTodayYMD(d) + ' ' +
+                String(d.getHours()).padStart(2, '0') + ':' +
+                String(d.getMinutes()).padStart(2, '0');
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const txt = document.getElementById('toast-message');
+            if (!box || !txt) return;
+            txt.textContent = msg;
+            box.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(function () {
+                box.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
